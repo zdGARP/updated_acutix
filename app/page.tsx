@@ -108,16 +108,16 @@ export default function Home() {
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
       
       {/* 1. Landing page hero */}
-      <section className="relative isolate flex min-h-screen min-h-[100dvh] w-full items-center overflow-hidden border-b border-slate-200 bg-[#f7faff] px-6 pb-16 pt-28 text-[#0A1230] sm:pb-20 sm:pt-32">
+      <section className="relative isolate flex min-h-screen min-h-[100dvh] w-full items-center overflow-hidden border-b border-slate-200 bg-[#f7faff] px-4 pb-16 pt-24 text-[#0A1230] sm:px-6 sm:pb-20 sm:pt-32">
         <img
           src="/Home/futuristic-blue-hud.png"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-contain object-[100%_0%]"
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-contain object-right-top opacity-30 md:opacity-100"
         />
 
         <div className="container mx-auto max-w-6xl relative z-10">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#FF7A1A] mb-3">
+          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#FF7A1A] mb-3">
             BUILD / SCALE / INNOVATE / NURTURE FUTURE
           </p>
           <h1 className="max-w-[16ch] text-4xl font-extrabold leading-tight tracking-tight text-[#0A1230] sm:text-5xl lg:text-6xl">
@@ -129,7 +129,7 @@ export default function Home() {
 
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
-              href="/contact"
+              href="/contact#enquiry-form"
               className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
             >
               <span>GET STARTED</span>

@@ -234,19 +234,27 @@ export default function CollaborationsSection() {
               </p>
 
               <div className="mt-8 flex flex-wrap gap-4">
-                <a
-                  href="#mou-form"
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById('mou-form');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
                   className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
                 >
                   <span>INITIATE AN ALLIANCE</span>
                   <ArrowRight className="h-4 w-4" />
-                </a>
-                <a
-                  href="#co-established-labs"
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById('co-established-labs');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
                   className="inline-flex items-center rounded-lg border border-[#18295E] bg-[#101D48]/50 hover:bg-[#101D48] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors"
                 >
                   EXPLORE CASE STUDIES
-                </a>
+                </button>
               </div>
             </div>
             <HeroVisual variant="partnerships" />
@@ -428,13 +436,17 @@ export default function CollaborationsSection() {
                 A structured pathway from institutional MoU to high-impact live student engineering. We formalize Bilateral agreements, install dedicated lab facilities, and deploy students into commercial product cohorts.
               </p>
               <div className="mt-4">
-                <a
-                  href="#mou-form"
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById('mou-form');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
                   className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF7A1A] hover:text-[#FFAA55] transition-colors"
                 >
                   <span>INITIATE ACADEMIC MOU</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -713,13 +725,17 @@ export default function CollaborationsSection() {
 
               <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
                 <span className="text-xs text-slate-500 font-medium">Interested in a similar partnership?</span>
-                <a
-                  href="#mou-form"
-                  onClick={() => setSelectedInst(null)}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedInst(null);
+                    const el = document.getElementById('mou-form');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
                   className="rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white"
                 >
                   INITIATE MOU
-                </a>
+                </button>
               </div>
             </motion.div>
           </motion.div>

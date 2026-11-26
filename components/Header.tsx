@@ -33,18 +33,18 @@ const Header = () => {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="fixed left-1/2 top-3 z-50 w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 rounded-full border border-[#152352] bg-[#0A1230]/95 shadow-xl shadow-[#0A1230]/20 backdrop-blur-md transition-colors duration-300">
-      <div className="flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="fixed left-1/2 top-3 z-50 w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 rounded-full border border-[#152352] bg-[#0A1230]/95 shadow-xl shadow-[#0A1230]/20 backdrop-blur-md transition-colors duration-300">
+      <div className="flex h-14 sm:h-16 items-center justify-between px-3 sm:px-6 lg:px-8">
         {/* Logo */}
         <div className="flex-shrink-0 flex items-center">
-          <Link href="/" className="flex items-center gap-2 group">
+          <Link href="/" className="flex items-center gap-2 group" onClick={() => setMobileMenuOpen(false)}>
             <Image
               src="/logo.png"
               alt="Acutix Logo"
               width={561}
               height={474}
               priority
-              className="h-9 w-auto object-contain transition-transform group-hover:scale-105"
+              className="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105"
             />
           </Link>
         </div>
@@ -77,7 +77,7 @@ const Header = () => {
         {/* CTA Button */}
         <div className="hidden lg:flex items-center">
           <Link
-            href="/contact"
+            href="/contact#enquiry-form"
             className="inline-flex items-center gap-1.5 rounded-full bg-[#FF7A1A] px-5 py-2.5 text-sm font-semibold tracking-wide text-white shadow-sm transition-all duration-200 hover:bg-[#EA6608] hover:shadow-orange-500/20 hover:scale-[1.02]"
           >
             <span>Book free demo</span>
@@ -104,7 +104,7 @@ const Header = () => {
         <div
           ref={menuRef}
           id="mobile-navigation"
-          className="fixed inset-x-4 top-20 z-40 rounded-2xl border border-[#152352] bg-[#0A1230] shadow-2xl backdrop-blur-xl lg:hidden"
+          className="fixed inset-x-3 top-[4.5rem] z-40 max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl border border-[#152352] bg-[#0A1230] shadow-2xl backdrop-blur-xl lg:hidden"
         >
           <div className="pt-4 pb-6 px-6 space-y-2">
             {mainNavItems.map((item) => (
@@ -123,7 +123,7 @@ const Header = () => {
             ))}
             <div className="pt-2 border-t border-[#152352] flex flex-col gap-2">
               <Link
-                href="/contact"
+                href="/contact#enquiry-form"
                 className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-[#FF7A1A] px-4 py-3 text-sm font-bold tracking-wider text-white hover:bg-[#EA6608]"
                 onClick={() => setMobileMenuOpen(false)}
               >

@@ -170,15 +170,19 @@ export default function CareersSection() {
               </p>
 
               <div className="mt-8 flex flex-wrap gap-4">
-                <a
-                  href="#opportunities"
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById('opportunities');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
                   className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
                 >
                   <span>EXPLORE OPPORTUNITIES</span>
                   <ArrowRight className="h-4 w-4" />
-                </a>
+                </button>
                 <Link
-                  href="/contact"
+                  href="/contact#enquiry-form"
                   className="inline-flex items-center rounded-lg border border-[#18295E] bg-[#101D48]/50 hover:bg-[#101D48] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors"
                 >
                   CONTACT US
@@ -211,13 +215,17 @@ export default function CareersSection() {
                 Production-grade development, hands-on technical tasks, and collaborative team growth. Work on real-world technology, develop practical skills, and collaborate with engineering leads.
               </p>
               <div className="mt-4">
-                <a
-                  href="#opportunities"
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById('opportunities');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
                   className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF7A1A] hover:text-[#EA6608] transition-colors"
                 >
                   <span>EXPLORE OPPORTUNITIES</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </a>
+                </button>
               </div>
             </div>
           </div>

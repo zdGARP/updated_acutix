@@ -321,7 +321,7 @@ export default function OurServices() {
 
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link
-                  href="/contact"
+                  href="/contact#enquiry-form"
                   className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
                 >
                   <span>START A PROJECT</span>
@@ -486,7 +486,7 @@ export default function OurServices() {
               </p>
               <div className="mt-4">
                 <Link
-                  href="/contact"
+                  href="/contact#enquiry-form"
                   className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF7A1A] hover:text-[#FFAA55] transition-colors"
                 >
                   <span>START A PROJECT</span>
@@ -562,19 +562,6 @@ export default function OurServices() {
               </p>
             </div>
           </div>
-
-          {/* Tech stack row */}
-          <div className="mt-8 flex flex-wrap items-center gap-2 pt-4 border-t border-slate-200">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 mr-2">TECH STACK:</span>
-            {['Next.js', 'React', 'Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'Docker', 'AWS Cloud'].map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full bg-slate-200/80 px-3 py-1 text-xs font-semibold text-slate-700"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -597,7 +584,7 @@ export default function OurServices() {
             </div>
           </div>
           <Link
-            href="/contact"
+            href="/contact#enquiry-form"
             className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
           >
             DISCUSS YOUR PROJECT &rarr;
@@ -675,7 +662,6 @@ export default function OurServices() {
                 </div>
 
                 <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs space-y-1.5">
-                  <p><span className="font-bold text-slate-800">Technologies:</span> {selectedService.tech.join(', ')}</p>
                   <p><span className="font-bold text-slate-800">Estimated Timeline:</span> {selectedService.timeline}</p>
                   <p><span className="font-bold text-slate-800">Delivery Workflow:</span> {selectedService.workflow}</p>
                 </div>

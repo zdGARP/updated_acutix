@@ -385,42 +385,184 @@ const products: ProductItem[] = [
     letter: 'M',
     letterBg: 'bg-blue-600',
     tagline: 'Motor Insurance Workflows',
-    category: 'MOTOR INSURANCE WORKFLOWS',
-    summary: 'MotorConsult streamlines insurance professionals to organize client records, policy activities, renewals, claims, commissions, and revenue operations.',
+    category: 'Motor Insurance Workflows',
+    summary: 'Simplify motor insurance processes with intelligent workflows, policy tracking, and claims management.',
     status: 'In Development',
-    action: 'DISCUSS DEVELOPMENT',
-    request: 'Development discussion',
+    action: 'BOOK A DEMO',
+    request: 'Demo request',
     image: '/Products/motorconsult-development-illustration.jpg',
     imageAlt: 'Motor insurance platform workspace preview',
     imageCaption: 'MotorConsult platform overview',
     detailCategory: 'MOTOR INSURANCE MANAGEMENT',
-    detailHeadline: 'Don’t Let Policy Renewals, Claims, and Commissions Slip Through the Cracks.',
-    detailIntro: 'Insurance professionals handle multiple customers, policy renewals, claims, documents, and commission records every day. When these activities are scattered across spreadsheets and manual follow-ups, important details can easily get overlooked. MotorConsult brings these operations into a centralized workspace, helping insurance businesses stay organized and maintain better control over their customer and policy lifecycle.',
+    detailHeadline: 'Your Insurance Business Deserves More Than Scattered Spreadsheets and Records.',
+    detailIntro: 'MotorConsult is a motor insurance management platform designed to bring customer management, policy administration, renewal tracking, claims processing, document management, and commission tracking into one connected workspace. By centralising insurance-related records and workflows, MotorConsult aims to help insurance professionals simplify administrative activities, manage customer relationships, monitor policy lifecycles, and maintain better visibility into their business operations.',
     detailFeatures: [
-      { title: 'Customer & Policy Management', description: 'Centralized customer profiles and policy records.' },
-      { title: 'Renewal Tracking', description: 'Stay ahead of upcoming renewals and customer follow-ups.' },
-      { title: 'Claims Management', description: 'Organize claim registrations, supporting documents, and settlement progress.' },
-      { title: 'Commission Tracking', description: 'Monitor commissions, service charges, and payment records.' },
-      { title: 'Business Visibility', description: 'Keep track of policy activities and revenue operations.' }
+      { title: 'Customer & Policy Information', description: 'Centralises customer profiles, policy details, insurance history, and supporting records.' },
+      { title: 'Renewals & Follow-ups', description: 'Simplifies upcoming policy renewal tracking, monitoring dates, and managing customer follow-ups.' },
+      { title: 'Claims & Financial Visibility', description: 'Connects claim registration, documents, progress, settlement records, commissions, and service charges.' },
+      { title: 'Document Management', description: 'Organised document storage for customer, policy, and claim-related records.' },
+      { title: 'Business Analytics & Reporting', description: 'Provides business insights through organised policy, renewal, claims, and financial information.' }
     ],
-    detailClosing: 'From the first policy to the next renewal, keep every interaction accounted for.',
+    detailClosing: 'Manage Customers. Track Policies. Simplify Renewals and Claims—all from one connected motor insurance management platform.',
     exploreLabel: 'EXPLORE MOTORCONSULT',
     techStack: ['Next.js', 'Python', 'FastAPI', 'PostgreSQL'],
     sections: [
       {
         heading: 'POLICIES & RENEWALS',
-        description: 'Registration, Renewals tracker, Policy history, Customer alerts.'
+        description: 'Customer profiles, Policy administration, Upcoming renewal tracking, Customer alerts.'
       },
       {
-        heading: 'CLAIMS TRACKING',
-        description: 'Claim registration, Document uploads, Status tracking, Settlement records.'
+        heading: 'CLAIMS & DOCUMENTS',
+        description: 'Claim registration, Supporting document uploads, Progress monitoring, Settlement records.'
       },
       {
-        heading: 'COMMISSION TRACKER',
-        description: 'Service charges, Commission, Payment monitoring, Revenue analytics.'
+        heading: 'COMMISSIONS & FINANCES',
+        description: 'Service charges, Commission tracking, Payment monitoring, Business analytics & reports.'
       }
     ],
-    highlights: ['Automated Renewal Alerts', 'Claims Management', 'WhatsApp Notifications', 'Revenue & Commission Tracking']
+    highlights: ['Renewal Alerts & Tracking', 'Claims Lifecycle Management', 'Centralised Customer & Policy Profiles', 'Commission & Financial Tracking'],
+    productPage: {
+      heroEyebrow: 'COMPLETE MOTOR INSURANCE MANAGEMENT SOFTWARE',
+      heroTitle: 'MotorConsult: Complete Motor Insurance Management Software',
+      heroQuestion: 'What is MotorConsult?',
+      heroDescription: 'MotorConsult is a motor insurance management platform designed to bring customer management, policy administration, renewal tracking, claims processing, document management, and commission tracking into one connected workspace. By centralising insurance-related records and workflows, MotorConsult aims to help insurance professionals simplify administrative activities, manage customer relationships, monitor policy lifecycles, and maintain better visibility into their business operations.',
+      heroPrimaryLabel: 'Book a Demo',
+      heroPrimaryHref: '/contact?product=MotorConsult&request=Demo%20request',
+      heroSecondaryLabel: 'Explore the Platform',
+      heroSecondaryArrow: true,
+      heroSecondaryTarget: '#platform',
+      navigationCtaLabel: 'Book a Demo',
+      navigationCtaHref: '/contact?product=MotorConsult&request=Demo%20request',
+      navigation: [
+        { label: 'About', target: '#about' },
+        { label: 'Platform', target: '#platform' },
+        { label: 'Modules', target: '#modules' },
+        { label: "Who It's For", target: '#who-its-for' },
+        { label: 'FAQs', target: '#faqs' }
+      ],
+      benefitsHeading: 'How does MotorConsult simplify motor insurance management?',
+      benefits: [
+        {
+          title: 'Centralises Customer & Policy Information',
+          description: 'Brings customer profiles, policy details, insurance history, and supporting records into one organised system, reducing dependency on scattered spreadsheets and documents.'
+        },
+        {
+          title: 'Simplifies Renewals & Customer Follow-ups',
+          description: 'Helps insurance professionals identify upcoming policy renewals, monitor renewal dates, and manage customer follow-ups to maintain continuity throughout the policy lifecycle.'
+        },
+        {
+          title: 'Improves Claims & Financial Visibility',
+          description: 'Connects claim registration, document management, claim progress, settlement records, commissions, and service charges to provide better operational and financial visibility.'
+        }
+      ],
+      aboutHeading: 'Why choose MotorConsult for motor insurance management?',
+      aboutDescription: 'Managing motor insurance involves more than issuing policies. Insurance professionals must maintain customer relationships, monitor policy validity, coordinate renewals, manage claims, collect supporting documents, and track commissions and payments. As the customer base grows, handling these activities through separate spreadsheets, messages, and documents can become increasingly difficult. MotorConsult is being developed to bring these essential activities together through a centralised platform with dedicated workflows for customer management, policy administration, renewal monitoring, claims tracking, document organisation, and commission management.',
+      aboutEmphasis: 'The objective is to simplify everyday insurance administration and provide a connected view of customer and policy-related activities.',
+      aboutCta: 'Schedule a Product Demonstration',
+      aboutCtaHref: '/contact?product=MotorConsult&request=Product%20demonstration',
+      capabilitiesHeading: 'What features will MotorConsult offer for motor insurance professionals?',
+      capabilities: [
+        {
+          title: '1. Customer Management',
+          description: 'Organises customer information through centralised customer profiles and records. Helps insurance professionals maintain customer details, contact information, and associated insurance records in one place, making it easier to manage ongoing customer relationships.'
+        },
+        {
+          title: '2. Policy Management',
+          description: 'Simplifies insurance policy administration through organised policy records, customer-policy associations, policy details, and policy history. Helps professionals maintain visibility into issued policies and access relevant insurance information whenever required.'
+        },
+        {
+          title: '3. Renewal Management & Customer Alerts',
+          description: 'Helps identify policies approaching their renewal dates through renewal tracking and customer alerts. Supports timely follow-ups with customers, allowing insurance professionals to manage upcoming renewals and reduce the possibility of missed renewal opportunities.'
+        },
+        {
+          title: '4. Claims Management & Tracking',
+          description: 'Organises the claims lifecycle through claim registration, claim details, supporting documentation, progress monitoring, and settlement records. Helps professionals maintain visibility into ongoing claims and keep claim-related information connected to the respective customer and policy.'
+        },
+        {
+          title: '5. Document Management',
+          description: 'Provides organised document storage for customer, policy, and claim-related records. Supports the collection and maintenance of supporting documents, making relevant information easier to access during policy servicing and claims processing.'
+        },
+        {
+          title: '6. Commission & Service Charge Management',
+          description: 'Helps insurance professionals maintain organised records of policy-related commissions and service charges. Provides visibility into commission information and associated financial records to simplify commission administration.'
+        },
+        {
+          title: '7. Payment & Financial Tracking',
+          description: 'Supports monitoring of payments, service charges, and commission-related financial activities. Helps professionals maintain organised transaction records and understand outstanding payments and financial activity.'
+        },
+        {
+          title: '8. Business Analytics & Reporting',
+          description: 'Provides business insights through organised policy, renewal, claims, and financial information. Helps insurance professionals review business activities, monitor policy-related revenue, and gain a clearer understanding of operational performance.'
+        }
+      ],
+      rolesHeading: 'Who can use MotorConsult in motor insurance operations?',
+      rolesEyebrow: "WHO IT'S FOR",
+      rolesSupportHeading: 'How MotorConsult Supports Their Workflow',
+      roles: [
+        {
+          role: 'Insurance Agents',
+          description: 'Manage customer information, maintain policy records, monitor upcoming renewals, and coordinate customer follow-ups.'
+        },
+        {
+          role: 'Insurance Brokers',
+          description: 'Organise multiple customer and policy records, track claims, maintain supporting documents, and monitor commission-related activities.'
+        },
+        {
+          role: 'Insurance Agency Administrators',
+          description: 'Oversee customer records, policy administration, renewal activities, claims information, and financial operations through centralised management.'
+        },
+        {
+          role: 'Customer Relationship Teams',
+          description: 'Monitor renewal schedules, manage customer follow-ups, and maintain organised customer and policy histories.'
+        },
+        {
+          role: 'Claims Coordinators',
+          description: 'Register claims, organise supporting documents, monitor claim progress, and maintain settlement records.'
+        },
+        {
+          role: 'Agency Management',
+          description: 'Review policy activities, renewal performance, claim records, commission information, and financial reports to understand overall business performance.'
+        }
+      ],
+      faqs: [
+        {
+          question: 'What is MotorConsult motor insurance management software?',
+          answer: 'MotorConsult is a motor insurance management platform being developed to centralise customer management, policy administration, renewal tracking, claims management, document organisation, and commission tracking within one workspace.'
+        },
+        {
+          question: 'Can MotorConsult track motor insurance policy renewals?',
+          answer: 'MotorConsult is being developed with renewal management capabilities to help insurance professionals identify upcoming policy renewals, monitor renewal dates, and manage customer follow-ups through organised renewal tracking and alerts.'
+        },
+        {
+          question: 'Does MotorConsult support motor insurance claims management?',
+          answer: "Yes, claims management is one of MotorConsult's planned core capabilities. It is designed to support claim registration, supporting document management, claim status tracking, and settlement record maintenance."
+        },
+        {
+          question: 'Can insurance professionals maintain customer and policy history?',
+          answer: 'Yes, MotorConsult is designed to maintain centralised customer profiles, associated policy information, and policy history, helping insurance professionals access relevant customer and insurance records from one place.'
+        },
+        {
+          question: 'How does MotorConsult manage insurance-related documents?',
+          answer: 'MotorConsult is being developed with document management capabilities to organise customer, policy, and claim-related documents, making supporting records easier to maintain and retrieve when required.'
+        },
+        {
+          question: 'Can MotorConsult track commissions and service charges?',
+          answer: 'Yes, MotorConsult is designed to support commission and service charge tracking, helping insurance professionals maintain organised financial records associated with their insurance activities.'
+        },
+        {
+          question: 'Who can use MotorConsult?',
+          answer: 'MotorConsult is being designed for motor insurance agents, brokers, insurance agency administrators, claims coordinators, customer relationship teams, and insurance business management professionals.'
+        },
+        {
+          question: 'Is MotorConsult currently available?',
+          answer: 'MotorConsult is currently in development. The platform is being developed around three primary areas: policy and renewal management, claims tracking, and commission management.'
+        }
+      ],
+      bannerHeading: 'Your Insurance Business Deserves More Than Scattered Spreadsheets and Records.',
+      bannerDescription: 'Manage Customers. Track Policies. Simplify Renewals and Claims—all from one connected motor insurance management platform.',
+      bannerCta: 'Get in Touch',
+      bannerCtaHref: '/contact?product=MotorConsult&request=General%20inquiry'
+    }
   },
   {
     id: 'box-care',
@@ -777,20 +919,28 @@ export default function ProductSection() {
 
               {/* Product navigation */}
               <div className="mt-8 flex flex-wrap gap-2.5">
-                <a
-                  href="#product-list"
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById('product-list');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
                   className="rounded-full bg-[#FF7A1A] px-4 py-1.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-[#EA6608]"
                 >
                   All Products
-                </a>
+                </button>
                 {products.map((product) => (
-                  <a
+                  <button
                     key={product.id}
-                    href={`#${product.id}`}
+                    type="button"
+                    onClick={() => {
+                      const el = document.getElementById(product.id);
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }}
                     className="rounded-full border border-[#18295E] bg-[#101D48] px-4 py-1.5 text-xs font-semibold tracking-wide text-slate-300 transition-colors hover:bg-[#152352] hover:text-white"
                   >
                     {product.name}
-                  </a>
+                  </button>
                 ))}
               </div>
             </div>
@@ -807,59 +957,77 @@ export default function ProductSection() {
             {getProductRows(products).map((row) => (
               <div
                 key={row[0].id}
-                className={`grid grid-cols-1 gap-6 ${row.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}
+                className={`grid grid-cols-1 gap-6 ${row.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'}`}
               >
                 {row.map((product) => (
                   <article
                     key={product.id}
                     id={product.id}
-                    className="group relative isolate flex min-h-[17rem] items-stretch overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                    className="group relative flex flex-col sm:flex-row items-stretch justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                   >
-                    <Image
-                      src={product.image}
-                      alt={product.imageAlt}
-                      fill
-                      className={`${product.imageFit === 'contain' ? 'object-contain' : 'object-cover'} z-0 transition-transform duration-500 group-hover:scale-105`}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 z-10 bg-[linear-gradient(90deg,#fff_0%,rgba(255,255,255,0.98)_42%,rgba(255,255,255,0.84)_62%,rgba(255,255,255,0.08)_100%)]"
-                    />
-                    <div className="relative z-20 flex w-[76%] flex-col justify-between p-5 sm:w-[68%] sm:p-6">
+                    {/* Left Column: Text Content */}
+                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-7 z-10">
                       <div>
-                        <div
-                          className={`mb-4 flex h-8 w-8 items-center justify-center rounded-lg ${product.letterBg} text-xs font-bold text-white shadow-sm`}
-                          aria-hidden="true"
-                        >
-                          {product.letter}
+                        {/* Status Badge */}
+                        <div className="mb-4">
+                          <span
+                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                              product.status === 'Live'
+                                ? 'bg-emerald-500 text-white shadow-sm'
+                                : 'bg-[#FF7A1A] text-white shadow-sm'
+                            }`}
+                          >
+                            <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+                            {product.status}
+                          </span>
                         </div>
-                        <h3 className="text-xl font-bold text-slate-900 transition-colors group-hover:text-[#FF7A1A]">
-                          {product.name}
-                        </h3>
-                        <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+
+                        {/* Title & Category */}
+                        <div className="flex items-center gap-2.5">
+                          <div
+                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${product.letterBg} text-xs font-bold text-white shadow-sm`}
+                            aria-hidden="true"
+                          >
+                            {product.letter}
+                          </div>
+                          <h3 className="text-xl font-bold text-slate-900 transition-colors group-hover:text-[#FF7A1A]">
+                            {product.name}
+                          </h3>
+                        </div>
+
+                        <p className="mt-2 text-xs font-semibold text-slate-700">
                           {product.category}
                         </p>
-                        <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-slate-600">
+
+                        <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-slate-600">
                           {product.summary}
                         </p>
                       </div>
-                      <Link
-                        href={`/products/${product.id}`}
-                        className="mt-4 inline-flex w-fit items-center justify-center rounded-lg border border-[#FF7A1A] bg-white/90 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#0A1230] shadow-sm transition-colors hover:bg-[#FF7A1A] hover:text-white"
-                      >
-                        LEARN MORE
-                      </Link>
+
+                      {/* CTA Link matching reference pill style */}
+                      <div className="mt-5 pt-2">
+                        <Link
+                          href={`/products/${product.id}`}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[#FF7A1A] bg-white px-4 py-1.5 text-xs font-bold text-[#FF7A1A] shadow-sm transition-all hover:bg-[#FF7A1A] hover:text-white"
+                        >
+                          <span>Learn More</span>
+                          <span aria-hidden="true">→</span>
+                        </Link>
+                      </div>
                     </div>
-                    <span
-                      className={`absolute right-3 top-3 z-30 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-sm backdrop-blur-sm ${
-                        product.status === 'Live'
-                          ? 'border-emerald-200 bg-emerald-50/95 text-emerald-800'
-                          : 'border-amber-200 bg-amber-50/95 text-amber-800'
-                      }`}
-                    >
-                      {product.status}
-                    </span>
+
+                    {/* Right Column: Product Image */}
+                    <div className="relative h-48 w-full sm:h-auto sm:w-[45%] shrink-0 overflow-hidden bg-slate-50 border-t sm:border-t-0 sm:border-l border-slate-100 flex items-center justify-center p-3">
+                      <div className="relative h-full w-full">
+                        <Image
+                          src={product.image}
+                          alt={product.imageAlt}
+                          fill
+                          className="object-contain transition-transform duration-500 group-hover:scale-105"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 45vw, 30vw"
+                        />
+                      </div>
+                    </div>
                   </article>
                 ))}
               </div>
@@ -887,7 +1055,7 @@ export default function ProductSection() {
               </p>
             </div>
             <Link
-              href="/contact"
+              href="/contact#enquiry-form"
               className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
             >
               DISCUSS A PROJECT

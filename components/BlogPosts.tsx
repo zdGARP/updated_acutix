@@ -120,6 +120,9 @@ export default function BlogPosts() {
     : blogPosts.filter((post) => post.category === activeCategory);
 
   const featuredPost = blogPosts.find((p) => p.featured) || blogPosts[6];
+  const currentFeaturedPost = activeCategory === 'All Articles'
+    ? featuredPost
+    : (filteredPosts.length > 0 ? filteredPosts[0] : featuredPost);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
@@ -169,7 +172,13 @@ export default function BlogPosts() {
             {categories.map((cat) => (
               <button
                 key={cat}
-                onClick={() => setActiveCategory(cat)}
+                onClick={() => {
+                  setActiveCategory(cat);
+                  const target = document.getElementById('articles-grid');
+                  if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
                 className={`rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all ${
                   activeCategory === cat
                     ? 'bg-[#FF7A1A] text-white shadow-sm'
@@ -181,25 +190,31 @@ export default function BlogPosts() {
             ))}
           </div>
 
-          {/* Featured Article Card (#0A1230) */}
+          {/* Featured / Active Domain Article Card (#0A1230) */}
           <div className="mt-10 rounded-2xl bg-[#0A1230] border border-[#18295E] p-8 text-white shadow-xl relative overflow-hidden">
             <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-2">
-              FEATURED • TECHNOLOGY IN PRACTICE
+              {activeCategory === 'All Articles' ? 'FEATURED • TECHNOLOGY IN PRACTICE' : `FEATURED IN ${activeCategory.toUpperCase()}`}
             </p>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-white max-w-2xl leading-tight">
-              {featuredPost.title}
+              {currentFeaturedPost.title}
             </h3>
             <p className="mt-3 text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              {featuredPost.summary}
+              {currentFeaturedPost.summary}
             </p>
-            <div className="mt-6">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
-                onClick={() => setSelectedPost(featuredPost)}
+                onClick={() => setSelectedPost(currentFeaturedPost)}
                 className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-all"
               >
                 <span>READ ARTICLE</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
+              <a
+                href="#articles-grid"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#18295E] bg-[#101D48] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-300 transition-colors hover:bg-[#152352] hover:text-white"
+              >
+                View all ({filteredPosts.length})
+              </a>
             </div>
           </div>
         </div>

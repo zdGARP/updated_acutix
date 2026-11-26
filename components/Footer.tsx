@@ -112,12 +112,17 @@ const Footer = () => {
                 <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
                   Address
                 </span>
-                <p className="text-slate-400 leading-relaxed">
+                <a
+                  href="https://maps.google.com/?q=Acutix+Soft+LLP+Kalathumettu+Street+Kottivakkam+Chennai+600041"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-slate-400 leading-relaxed transition-colors hover:text-[#FF7A1A]"
+                >
                   Acutix Soft LLP,<br />
                   Room #301, 4th Cross,<br />
                   Kalathumettu Street, Kottivakkam,<br />
                   Chennai 600041
-                </p>
+                </a>
               </div>
 
               <div>

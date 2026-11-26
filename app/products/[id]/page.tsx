@@ -27,6 +27,10 @@ const productMetadata: Record<string, Metadata> = {
     title: 'Box Care Packaging Management Platform | Acutix',
     description: 'Box Care brings packaging selection, custom sizing, brand printing, order placement, and fulfilment together in one digital storefront.',
   },
+  'motor-consult': {
+    title: 'MotorConsult: Complete Motor Insurance Management Software | Acutix',
+    description: 'MotorConsult is a complete motor insurance management platform connecting customer management, policy administration, renewal tracking, claims processing, document management, and commission tracking into one workspace.',
+  },
   'thaai-seyali': {
     title: 'Thaai Seyali: Fertility Care Companion App | Acutix',
     description: 'Thaai Seyali helps patients organize fertility journeys, appointments, medications, health records and clinic updates in one companion application.',
