@@ -146,7 +146,7 @@ export default function IndiaMap() {
                   style={{ left: '52%', top: '78%' }}
                   onClick={() => setZoomed(true)}
                 >
-                  <span className="absolute -left-12 -top-8 bg-[#0A1230]/90 border border-[#FFAA55]/40 text-[9px] font-mono px-2 py-0.5 rounded text-[#FFAA55] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <span className="absolute -left-12 -top-8 bg-[#0A1230]/90 border border-[#FFAA55]/40 text-[9px] font-mono px-2 py-0.5 rounded text-[#FFAA55] opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                     Chennai Cluster (Zoom)
                   </span>
                   {/* Pulsing rings */}
@@ -314,7 +314,7 @@ export default function IndiaMap() {
                       }}
                     />
                     {/* Tiny tooltip */}
-                    <span className="absolute left-4 -top-2 whitespace-nowrap bg-black/90 border border-white/10 px-2 py-0.5 rounded text-[8px] font-mono text-gray-300 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200">
+                    <span className="absolute left-4 -top-2 whitespace-nowrap bg-black/90 border border-white/10 px-2 py-0.5 rounded text-[8px] font-mono text-gray-300 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-500">
                       {node.name}
                     </span>
                   </motion.div>

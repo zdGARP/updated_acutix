@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import CollaborationsSection from '@/components/CollaborationsSection';
 
 export const metadata: Metadata = {

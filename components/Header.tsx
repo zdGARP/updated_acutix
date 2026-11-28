@@ -33,7 +33,7 @@ const Header = () => {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="fixed left-1/2 top-3 z-50 w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 rounded-full border border-[#152352] bg-[#0A1230]/95 shadow-xl shadow-[#0A1230]/20 backdrop-blur-md transition-colors duration-300">
+    <header className="fixed left-1/2 top-3 z-50 w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 rounded-full border border-[#152352] bg-[#0A1230]/95 shadow-xl shadow-[#0A1230]/20 backdrop-blur-md transition-colors duration-500">
       <div className="flex h-14 sm:h-16 items-center justify-between px-3 sm:px-6 lg:px-8">
         {/* Logo */}
         <div className="flex-shrink-0 flex items-center">
@@ -78,7 +78,7 @@ const Header = () => {
         <div className="hidden lg:flex items-center">
           <Link
             href="/contact#enquiry-form"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#FF7A1A] px-5 py-2.5 text-sm font-semibold tracking-wide text-white shadow-sm transition-all duration-200 hover:bg-[#EA6608] hover:shadow-orange-500/20 hover:scale-[1.02]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#FF7A1A] px-5 py-2.5 text-sm font-semibold tracking-wide text-white shadow-sm transition-all duration-500 hover:bg-black hover:text-white hover:scale-[1.02]"
           >
             <span>Book free demo</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -89,7 +89,7 @@ const Header = () => {
         <div className="lg:hidden flex items-center">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[#18295E] bg-[#101D48] p-2 text-slate-200 transition duration-150 hover:border-[#FF7A1A] hover:text-[#FF7A1A]"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[#18295E] bg-[#101D48] p-2 text-slate-200 transition duration-500 hover:border-[#FF7A1A] hover:text-[#FF7A1A]"
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
@@ -111,7 +111,7 @@ const Header = () => {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`site-nav-link block rounded-lg px-4 py-3 text-sm font-semibold tracking-wide transition-colors duration-150 ${
+                className={`site-nav-link block rounded-lg px-4 py-3 text-sm font-semibold tracking-wide transition-colors duration-500 ${
                   pathname === item.href
                     ? 'bg-[#152352] text-[#FF7A1A]'
                     : 'text-slate-300 hover:bg-[#101D48] hover:text-[#FF7A1A] hover:underline hover:decoration-[#FF7A1A] hover:underline-offset-4'
@@ -124,7 +124,7 @@ const Header = () => {
             <div className="pt-2 border-t border-[#152352] flex flex-col gap-2">
               <Link
                 href="/contact#enquiry-form"
-                className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-[#FF7A1A] px-4 py-3 text-sm font-bold tracking-wider text-white hover:bg-[#EA6608]"
+                className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-[#FF7A1A] px-4 py-3 text-sm font-bold tracking-wider text-white hover:bg-black hover:text-white transition-all duration-500"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <span>Book free demo</span>

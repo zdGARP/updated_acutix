@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { motion } from 'framer-motion';
@@ -13,7 +13,7 @@ export default function EcosystemSection() {
           transition={{ duration: 0.8 }}
         >
           <p className="mx-auto mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/40 bg-black/45 px-4 py-2 text-xs font-semibold tracking-wide text-[#FFAA55]">
-            Acutix Soft LLP · Software and practical learning
+            Acutix Soft LLP Â· Software and practical learning
           </p>
 
           <h1 className="mx-auto mb-6 max-w-5xl text-4xl font-bold leading-tight tracking-tight text-white sm:text-6xl">

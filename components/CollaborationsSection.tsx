@@ -25,6 +25,7 @@ import {
   Trophy
 } from 'lucide-react';
 import HeroVisual from '@/components/HeroVisual';
+import ScrollReveal from '@/components/ScrollReveal';
 
 const institutions = [
   {
@@ -240,7 +241,7 @@ export default function CollaborationsSection() {
                     const el = document.getElementById('mou-form');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
                 >
                   <span>INITIATE AN ALLIANCE</span>
                   <ArrowRight className="h-4 w-4" />
@@ -251,7 +252,7 @@ export default function CollaborationsSection() {
                     const el = document.getElementById('co-established-labs');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center rounded-lg border border-[#18295E] bg-[#101D48]/50 hover:bg-[#101D48] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors"
+                  className="inline-flex items-center rounded-lg border border-[#18295E] bg-[#101D48]/50 hover:bg-white hover:text-black px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all duration-500"
                 >
                   EXPLORE CASE STUDIES
                 </button>
@@ -308,11 +309,11 @@ export default function CollaborationsSection() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {institutions.map((inst) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+            {institutions.map((inst, idx) => (
+              <ScrollReveal key={inst.id} direction={idx % 2 === 0 ? 'right' : 'left'} delay={(idx % 3) * 0.08}>
               <div
-                key={inst.id}
-                className="bg-[#101D48] rounded-2xl border border-[#18295E] p-6 flex flex-col justify-between hover:border-[#1E2E62] transition-colors group"
+                className="bg-[#101D48] rounded-2xl border border-[#18295E] p-6 flex flex-col justify-between hover:border-[#FF7A1A]/50 transition-all duration-500 group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -378,6 +379,7 @@ export default function CollaborationsSection() {
                   </button>
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -395,9 +397,9 @@ export default function CollaborationsSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {milestones.map((m, idx) => (
+              <ScrollReveal key={idx} direction={idx % 2 === 0 ? 'right' : 'left'} delay={(idx % 3) * 0.08}>
               <div
-                key={idx}
-                className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between"
+                className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between hover:shadow-lg transition-all duration-500"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
@@ -410,69 +412,66 @@ export default function CollaborationsSection() {
                   <p className="text-xs text-slate-600 leading-relaxed">{m.desc}</p>
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. Step-by-Step Engagement (Dark Blue Background #0A1230) */}
+      {/* 5. Step-by-Step Engagement (Dark Blue Background #0A1230) - Sticky Left Tab */}
       <section className="bg-[#0A1230] py-20 px-6 text-white border-y border-[#152352]">
         <div className="container mx-auto max-w-7xl">
-          {/* Top Row: Two-column layout matching design template */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-12 border-b border-[#18295E]/70">
-            {/* Left Column: Eyebrow + Main Heading */}
-            <div className="lg:col-span-7 text-left">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-3">
-                ALLIANCE ROADMAP
-              </p>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-                Step-by-Step Engagement
-              </h2>
-            </div>
-
-            {/* Right Column: Paragraph + Action Link */}
-            <div className="lg:col-span-5 text-left flex flex-col justify-between h-full pt-1">
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                A structured pathway from institutional MoU to high-impact live student engineering. We formalize Bilateral agreements, install dedicated lab facilities, and deploy students into commercial product cohorts.
-              </p>
-              <div className="mt-4">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const el = document.getElementById('mou-form');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF7A1A] hover:text-[#FFAA55] transition-colors"
-                >
-                  <span>INITIATE ACADEMIC MOU</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Row: Horizontal strip of 5 steps with vertical dividers (No Boxes!) */}
-          <div className="pt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-0 lg:divide-x lg:divide-[#18295E]">
-            {engagementSteps.map((step, idx) => {
-              const StepIcon = step.icon;
-              return (
-                <div
-                  key={step.step}
-                  className={`flex flex-col items-start lg:px-5 text-left ${idx === 0 ? 'lg:pl-0' : ''} ${idx === engagementSteps.length - 1 ? 'lg:pr-0' : ''}`}
-                >
-                  <div className="flex items-center gap-2.5 mb-3">
-                    <StepIcon className="h-6 w-6 text-[#FF7A1A] flex-shrink-0" />
-                    <span className="text-xs font-mono font-bold text-[#FF7A1A]">STEP {step.step}</span>
-                  </div>
-                  <h4 className="text-sm font-bold text-white leading-snug">
-                    {step.title}
-                  </h4>
-                  <p className="mt-2 text-xs text-slate-400 leading-relaxed">
-                    {step.desc}
-                  </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-28 text-left">
+              <ScrollReveal direction="right">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-3">
+                  ALLIANCE ROADMAP
+                </p>
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                  Step-by-Step Engagement
+                </h2>
+                <p className="mt-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+                  A structured pathway from institutional MoU to high-impact live student engineering. We formalize bilateral agreements, install dedicated lab facilities, and deploy students into commercial product cohorts.
+                </p>
+                <div className="mt-6">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const el = document.getElementById('mou-form');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="anim-link group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF7A1A] hover:text-[#FFAA55] transition-colors duration-500"
+                  >
+                    <span>INITIATE ACADEMIC MOU</span>
+                    <ArrowRight className="arrow-icon h-4 w-4" />
+                  </button>
                 </div>
-              );
-            })}
+              </ScrollReveal>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4">
+              {engagementSteps.map((step, idx) => {
+                const StepIcon = step.icon;
+                return (
+                  <ScrollReveal key={step.step} direction="up" delay={idx * 0.08}>
+                    <div className="group flex items-start gap-4 rounded-2xl border border-[#18295E] bg-[#101D48]/60 p-5 transition-all duration-500 hover:border-[#FF7A1A]/60 hover:bg-[#101D48]">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FF7A1A]/15 text-[#FF7A1A] transition-transform duration-500 group-hover:scale-110">
+                        <StepIcon className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <span className="text-[11px] font-mono font-bold text-[#FF7A1A]">STEP {step.step}</span>
+                        <h4 className="mt-0.5 text-base font-bold text-white transition-colors duration-500 group-hover:text-[#FF7A1A]">
+                          {step.title}
+                        </h4>
+                        <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                          {step.desc}
+                        </p>
+                      </div>
+                    </div>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -483,7 +482,7 @@ export default function CollaborationsSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             
             {/* Left Column */}
-            <div className="lg:col-span-5 text-left">
+            <ScrollReveal direction="right" className="lg:col-span-5 text-left">
               <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-1">
                 PARTNER WITH ACUTIX
               </p>
@@ -517,10 +516,10 @@ export default function CollaborationsSection() {
                   </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Right Column: Form */}
-            <div className="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <ScrollReveal direction="left" delay={0.1} className="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
               <form onSubmit={handleMouSubmit} className="space-y-4">
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
@@ -648,12 +647,12 @@ export default function CollaborationsSection() {
                 <button
                   type="submit"
                   disabled={submittingMou}
-                  className="w-full rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] py-3 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:shadow disabled:opacity-50"
+                  className="w-full rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white py-3 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:shadow disabled:opacity-50"
                 >
                   {submittingMou ? 'SUBMITTING...' : 'SUBMIT MOU REQUEST'}
                 </button>
               </form>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -682,7 +681,7 @@ export default function CollaborationsSection() {
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-900 text-base">{selectedInst.name}</h3>
-                    <p className="text-[11px] text-[#FF7A1A] font-semibold">{selectedInst.category} • {selectedInst.location}</p>
+                    <p className="text-[11px] text-[#FF7A1A] font-semibold">{selectedInst.category} â€¢ {selectedInst.location}</p>
                   </div>
                 </div>
                 <button
@@ -732,7 +731,7 @@ export default function CollaborationsSection() {
                     const el = document.getElementById('mou-form');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white"
+                  className="rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white"
                 >
                   INITIATE MOU
                 </button>

@@ -123,14 +123,14 @@ export default function ImpactStats() {
           <motion.div
             key={idx}
             variants={cardVariants}
-            className={`relative bg-gray-900/30 backdrop-blur-xl border border-white/5 ${stat.border} rounded-2xl p-6 transition-all duration-300 group shadow-lg ${stat.glow} flex items-center space-x-5 overflow-hidden`}
+            className={`relative bg-gray-900/30 backdrop-blur-xl border border-white/5 ${stat.border} rounded-2xl p-6 transition-all duration-500 group shadow-lg ${stat.glow} flex items-center space-x-5 overflow-hidden`}
           >
             {/* Background glowing circle */}
             <div className={`absolute -right-8 -bottom-8 w-24 h-24 rounded-full bg-gradient-to-br ${stat.gradient} blur-2xl opacity-40 group-hover:scale-125 transition-transform duration-500`} />
 
             {/* Icon Box */}
-            <div className="flex-shrink-0 p-4 bg-white/5 rounded-2xl border border-white/10 group-hover:bg-white/10 group-hover:border-white/20 transition-all duration-300 relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="flex-shrink-0 p-4 bg-white/5 rounded-2xl border border-white/10 group-hover:bg-white/10 group-hover:border-white/20 transition-all duration-500 relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="relative z-10">{stat.icon}</div>
             </div>
 

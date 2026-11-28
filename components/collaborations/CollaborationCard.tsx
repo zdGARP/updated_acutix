@@ -86,11 +86,11 @@ export default function CollaborationCard({
         transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
         transition: isHovered ? 'none' : 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)',
       }}
-      className="relative bg-gray-950 border border-white/5 hover:border-[#FFAA55] rounded-3xl overflow-hidden transition-all duration-300 group shadow-2xl flex flex-col justify-between h-full"
+      className="relative bg-gray-950 border border-white/5 hover:border-[#FFAA55] rounded-3xl overflow-hidden transition-all duration-500 group shadow-2xl flex flex-col justify-between h-full"
     >
       {/* Spotlight overlay */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
+        className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"
         style={{
           background: `radial-gradient(400px circle at ${coords.x}px ${coords.y}px, rgba(255, 170, 85, 0.08), transparent 80%)`,
         }}
@@ -127,7 +127,7 @@ export default function CollaborationCard({
           </div>
 
           <div className="pt-10">
-            <h3 className="text-xl font-extrabold text-white group-hover:text-[#FFAA55] transition-colors duration-300 mt-2 leading-tight">
+            <h3 className="text-xl font-extrabold text-white group-hover:text-[#FFAA55] transition-colors duration-500 mt-2 leading-tight">
               {institution.name}
             </h3>
             <p className="text-xs text-gray-400 mt-3 leading-relaxed">
@@ -159,7 +159,7 @@ export default function CollaborationCard({
             {institution.focusAreas.map((area, idx) => (
               <span
                 key={idx}
-                className="text-[9px] font-mono bg-white/5 text-gray-300 px-2.5 py-1 rounded-md border border-white/5 hover:border-[#FFAA55]/30 hover:bg-cyan-950/20 transition-colors duration-300"
+                className="text-[9px] font-mono bg-white/5 text-gray-300 px-2.5 py-1 rounded-md border border-white/5 hover:border-[#FFAA55]/30 hover:bg-cyan-950/20 transition-colors duration-500"
               >
                 {area}
               </span>
@@ -192,7 +192,7 @@ export default function CollaborationCard({
               <div
                 key={idx}
                 onClick={() => onEventGallery(institution)}
-                className="relative aspect-video rounded-lg overflow-hidden border border-white/5 bg-slate-900 cursor-pointer group/thumb hover:border-[#FFAA55] transition-colors duration-300"
+                className="relative aspect-video rounded-lg overflow-hidden border border-white/5 bg-slate-900 cursor-pointer group/thumb hover:border-[#FFAA55] transition-colors duration-500"
               >
                 <Image
                   src={img}
@@ -200,8 +200,8 @@ export default function CollaborationCard({
                   fill
                   className="object-cover group-hover/thumb:scale-110 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-black/40 group-hover/thumb:bg-black/10 transition-colors duration-300 flex items-center justify-center">
-                  <Eye className="w-3 h-3 text-white opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-black/40 group-hover/thumb:bg-black/10 transition-colors duration-500 flex items-center justify-center">
+                  <Eye className="w-3 h-3 text-white opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-500" />
                 </div>
               </div>
             ))}
@@ -213,13 +213,13 @@ export default function CollaborationCard({
       <div className="px-6 py-6 mt-6 flex space-x-3 border-t border-white/5 bg-white/[0.01]">
         <button
           onClick={() => onViewCollaboration(institution)}
-          className="flex-1 bg-white/5 border border-white/10 hover:border-[#FFAA55] hover:bg-cyan-950/20 text-gray-300 hover:text-[#FFAA55] font-mono text-xs py-3.5 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer uppercase font-semibold"
+          className="flex-1 bg-white/5 border border-white/10 hover:border-[#FFAA55] hover:bg-cyan-950/20 text-gray-300 hover:text-[#FFAA55] font-mono text-xs py-3.5 px-4 rounded-xl transition-all duration-500 flex items-center justify-center gap-1.5 cursor-pointer uppercase font-semibold"
         >
           <Eye className="w-4 h-4" /> View Details
         </button>
         <button
           onClick={() => onEventGallery(institution)}
-          className="flex-1 bg-[#0A1230] hover:bg-[#FFAA55] text-white hover:text-[#111111] font-mono text-xs py-3.5 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer uppercase border border-[#FFAA55]/40 font-bold"
+          className="flex-1 bg-[#0A1230] hover:bg-[#FFAA55] text-white hover:text-[#111111] font-mono text-xs py-3.5 px-4 rounded-xl transition-all duration-500 flex items-center justify-center gap-1.5 cursor-pointer uppercase border border-[#FFAA55]/40 font-bold"
         >
           <ImageIcon className="w-4 h-4" /> Event Gallery
         </button>

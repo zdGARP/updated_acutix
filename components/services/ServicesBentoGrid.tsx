@@ -198,7 +198,7 @@ export default function ServicesBentoGrid() {
               <button
                 key={cat}
                 onClick={() => setActiveFilter(cat)}
-                className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-500 ${
                   activeFilter === cat 
                     ? 'bg-[#FFAA55] text-[#111111] shadow-sm' 
                     : 'border border-[#0A1230]/25 bg-[#F4F7FB] text-[#111111] hover:border-[#FFAA55] hover:text-[#0A1230]'
@@ -239,7 +239,7 @@ export default function ServicesBentoGrid() {
                         fill 
                         className="object-cover transition-transform duration-500"
                       />
-                      <div className="service-card-image-overlay absolute inset-0 transition-all duration-300 pointer-events-none" />
+                      <div className="service-card-image-overlay absolute inset-0 transition-all duration-500 pointer-events-none" />
                     </div>
                   )}
                   

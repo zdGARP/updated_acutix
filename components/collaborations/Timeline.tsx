@@ -100,14 +100,14 @@ export default function Timeline() {
             <button
               key={idx}
               onClick={() => setActiveIdx(idx)}
-              className={`flex-shrink-0 flex items-center space-x-4 px-5 py-4 rounded-xl border text-left transition-all duration-300 w-fit lg:w-full cursor-pointer ${
+              className={`flex-shrink-0 flex items-center space-x-4 px-5 py-4 rounded-xl border text-left transition-all duration-500 w-fit lg:w-full cursor-pointer ${
                 activeIdx === idx
                   ? 'bg-white/5 border-[#FFAA55]/30 text-white shadow-lg'
                   : 'bg-transparent border-transparent text-gray-500 hover:text-gray-300'
               }`}
             >
               <div
-                className={`w-10 h-10 rounded-lg flex items-center justify-center font-mono font-bold text-sm transition-all duration-300 ${
+                className={`w-10 h-10 rounded-lg flex items-center justify-center font-mono font-bold text-sm transition-all duration-500 ${
                   activeIdx === idx
                     ? 'text-white'
                     : 'bg-white/5 text-gray-400'

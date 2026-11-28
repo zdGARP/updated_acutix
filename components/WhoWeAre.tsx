@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { FaRocket, FaWallet, FaLightbulb, FaThumbsUp, FaLayerGroup } from 'react-icons/fa';
 import { useEffect, useRef, useState } from 'react';
 
@@ -113,7 +113,7 @@ export default function WhoWeAre() {
               className="inline-block px-8 py-3 rounded-lg bg-blue-600 dark:bg-blue-500 text-white font-bold text-lg shadow-lg hover:bg-blue-700 dark:hover:bg-blue-600 transition">
               Contact Us
             </a>
-            {/* <button className="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white font-medium rounded-xl transition-all duration-300 transform hover:-translate-y-1 shadow-md hover:shadow-lg">
+            {/* <button className="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white font-medium rounded-xl transition-all duration-500 transform hover:-translate-y-1 shadow-md hover:shadow-lg">
               Contact Us
             </button> */}
           </div>

@@ -1,9 +1,10 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import HeroVisual from '@/components/HeroVisual';
+import ScrollReveal from '@/components/ScrollReveal';
 
 interface ProductPageCopy {
   heroEyebrow: string;
@@ -113,7 +114,7 @@ const products: ProductItem[] = [
     image: '/Products/ferticare-ascas-dashboard.png',
     imageAlt: 'ASCA fertility clinic dashboard showing billing totals and administrative controls',
     imageCaption: 'ASCA dashboard preview',
-    detailCategory: 'FERTILITY & WOMEN’S HEALTH MANAGEMENT',
+    detailCategory: 'FERTILITY & WOMENâ€™S HEALTH MANAGEMENT',
     detailHeadline: 'Every Patient Journey Matters. Every Detail Counts.',
     detailIntro: 'Fertility care involves complex treatment cycles, couple-based medical histories, clinical documentation, and multiple investigations. Managing these across disconnected systems makes continuity of care difficult. FertiCare brings the entire fertility care workflow together, helping specialists manage patient journeys with better clinical visibility and operational control.',
     detailFeatures: [
@@ -193,7 +194,7 @@ const products: ProductItem[] = [
         { question: 'Does FertiCare integrate clinic billing with the pharmacy?', answer: 'Yes, FertiCare connects drug inventory and daily pharmacy operations directly with institutional finances, allowing administrators to manage service-wise charges, concessions, packages, and real-time outstanding balances in one place.' }
       ],
       bannerHeading: 'Your Fertility Centre Deserves More Than Disconnected Software.',
-      bannerDescription: 'Manage Better. Coordinate Smarter. Deliver Connected Care—all from one unified platform.',
+      bannerDescription: 'Manage Better. Coordinate Smarter. Deliver Connected Careâ€”all from one unified platform.',
       bannerCta: 'Schedule a Product Demonstration'
     }
   },
@@ -307,7 +308,7 @@ const products: ProductItem[] = [
     imageCaption: 'AcuLabs laboratory workflow illustration',
     detailCategory: 'LABORATORY MANAGEMENT',
     detailHeadline: 'From Sample Collection to Verified Reports. One Connected Laboratory.',
-    detailIntro: 'AcuLabs brings your laboratory operations together — patient registration, test orders, sample tracking, result entry, report verification and billing.',
+    detailIntro: 'AcuLabs brings your laboratory operations together â€” patient registration, test orders, sample tracking, result entry, report verification and billing.',
     detailFeatures: [
       { title: 'Patient & Test Management', description: 'Register patients, organise test catalogues, and create test orders.' },
       { title: 'Sample & Result Workflows', description: 'Track samples, enter results, and maintain organised result records.' },
@@ -324,7 +325,7 @@ const products: ProductItem[] = [
     productPage: {
       heroEyebrow: 'LABORATORY MANAGEMENT PLATFORM',
       heroTitle: 'From Sample Collection to Verified Reports. One Connected Laboratory.',
-      heroDescription: 'AcuLabs brings your laboratory operations together — patient registration, test orders, sample tracking, result entry, report verification and billing.',
+      heroDescription: 'AcuLabs brings your laboratory operations together â€” patient registration, test orders, sample tracking, result entry, report verification and billing.',
       heroEmphasis: 'Less manual coordination. More organised workflows. Greater confidence in every report.',
       heroSecondaryLabel: 'Explore Platform',
       heroSecondaryArrow: false,
@@ -403,7 +404,7 @@ const products: ProductItem[] = [
       { title: 'Document Management', description: 'Organised document storage for customer, policy, and claim-related records.' },
       { title: 'Business Analytics & Reporting', description: 'Provides business insights through organised policy, renewal, claims, and financial information.' }
     ],
-    detailClosing: 'Manage Customers. Track Policies. Simplify Renewals and Claims—all from one connected motor insurance management platform.',
+    detailClosing: 'Manage Customers. Track Policies. Simplify Renewals and Claimsâ€”all from one connected motor insurance management platform.',
     exploreLabel: 'EXPLORE MOTORCONSULT',
     techStack: ['Next.js', 'Python', 'FastAPI', 'PostgreSQL'],
     sections: [
@@ -559,7 +560,7 @@ const products: ProductItem[] = [
         }
       ],
       bannerHeading: 'Your Insurance Business Deserves More Than Scattered Spreadsheets and Records.',
-      bannerDescription: 'Manage Customers. Track Policies. Simplify Renewals and Claims—all from one connected motor insurance management platform.',
+      bannerDescription: 'Manage Customers. Track Policies. Simplify Renewals and Claimsâ€”all from one connected motor insurance management platform.',
       bannerCta: 'Get in Touch',
       bannerCtaHref: '/contact?product=MotorConsult&request=General%20inquiry'
     }
@@ -695,7 +696,7 @@ const products: ProductItem[] = [
       { title: 'Automated Communication', description: 'Keep patients and staff informed through status notifications.' },
       { title: 'Administrative Control', description: 'Manage users, workflows, and clinic operations from one place.' }
     ],
-    detailClosing: 'Less administrative complexity. More time for what matters — patient care.',
+    detailClosing: 'Less administrative complexity. More time for what matters â€” patient care.',
     exploreLabel: 'EXPLORE ACUCARE',
     techStack: ['Next.js', 'React', 'Node.js', 'PostgreSQL'],
     sections: [
@@ -763,7 +764,7 @@ const products: ProductItem[] = [
         { question: 'Does AcuCare provide different access levels for hospital staff?', answer: 'Yes, AcuCare supports role-based access management, allowing administrators to manage users and assign permissions according to the responsibilities of doctors, receptionists, and other hospital personnel.' }
       ],
       bannerHeading: 'Your Hospital Deserves More Than Disconnected Management Systems.',
-      bannerDescription: 'Manage Better. Connect Departments. Simplify Healthcare Operations—all from one unified platform.',
+      bannerDescription: 'Manage Better. Connect Departments. Simplify Healthcare Operationsâ€”all from one unified platform.',
       bannerCta: 'Schedule a Product Demonstration'
     }
   },
@@ -866,7 +867,7 @@ const products: ProductItem[] = [
         { question: 'How does Thaai Seyali manage medication reminders and prescriptions?', answer: 'Thaai Seyali organizes prescribed medication schedules, including medication names, dosage instructions, frequency and scheduled times. Patients can receive reminders, track medication-taking status and access the prescription associated with each medication.' },
         { question: 'Can patients manage their clinic appointments through Thaai Seyali?', answer: 'Yes. Patients can request appointments, view upcoming visits, check appointment statuses, access doctor information and review previous appointments through the Appointments section.' },
         { question: 'How does Thaai Seyali manage medical records?', answer: 'Thaai Seyali provides a centralized Health Records section for accessing Electronic Medical Records, investigation reports, laboratory results, discharge summaries and other clinic-provided medical documents.' },
-        { question: "Can partners access a patient's fertility treatment information?", answer: 'Yes. Thaai Seyali provides a Partner Access feature through which patients can link a partner’s separate account, approve access requests and choose which information can be shared. Patients retain control over sharing permissions and can revoke access.' },
+        { question: "Can partners access a patient's fertility treatment information?", answer: 'Yes. Thaai Seyali provides a Partner Access feature through which patients can link a partnerâ€™s separate account, approve access requests and choose which information can be shared. Patients retain control over sharing permissions and can revoke access.' },
         { question: 'Does Thaai Seyali support multiple languages?', answer: 'Yes. The authenticated application supports English and Tamil, helping patients access supported features and healthcare information in their preferred language.' },
         { question: 'Can patients modify prescriptions or treatment milestones?', answer: 'No. Prescriptions, clinical instructions and treatment milestones remain controlled by the clinic. Patients can view their information and track medication-taking status but cannot independently change clinical instructions or prescribed dosages.' },
         { question: 'Does Thaai Seyali provide medical diagnosis or fertility predictions?', answer: 'No. Thaai Seyali is designed as a patient-support and healthcare organization application. It does not independently diagnose medical conditions, prescribe treatments or guarantee fertility outcomes. Patients should consult their healthcare professionals for medical advice.' }
@@ -925,7 +926,7 @@ export default function ProductSection() {
                     const el = document.getElementById('product-list');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="rounded-full bg-[#FF7A1A] px-4 py-1.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-[#EA6608]"
+                  className="rounded-full bg-[#FF7A1A] px-4 py-1.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-black hover:text-white"
                 >
                   All Products
                 </button>
@@ -952,85 +953,79 @@ export default function ProductSection() {
       {/* Main Content Section (Light background) */}
       <section className="py-16 px-6 bg-slate-50">
         <div className="container mx-auto max-w-7xl">
-          {/* Product Cards Grid */}
-          <div id="product-list" className="space-y-6">
-            {getProductRows(products).map((row) => (
-              <div
-                key={row[0].id}
-                className={`grid grid-cols-1 gap-6 ${row.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'}`}
+          {/* Product Cards Grid - exactly 2 cards per row */}
+          <div id="product-list" className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            {products.map((product, idx) => (
+              <ScrollReveal key={product.id} direction={idx % 2 === 0 ? 'right' : 'left'} delay={(idx % 2) * 0.1}>
+              <article
+                id={product.id}
+                className="group relative isolate flex min-h-[18rem] items-stretch overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl"
               >
-                {row.map((product) => (
-                  <article
-                    key={product.id}
-                    id={product.id}
-                    className="group relative flex flex-col sm:flex-row items-stretch justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-                  >
-                    {/* Left Column: Text Content */}
-                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-7 z-10">
-                      <div>
-                        {/* Status Badge */}
-                        <div className="mb-4">
-                          <span
-                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-                              product.status === 'Live'
-                                ? 'bg-emerald-500 text-white shadow-sm'
-                                : 'bg-[#FF7A1A] text-white shadow-sm'
-                            }`}
-                          >
-                            <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-                            {product.status}
-                          </span>
-                        </div>
+                {/* Right-aligned Product Image Container (Starts at 46% - 50% of the card) */}
+                <div className="absolute inset-y-0 right-0 left-[38%] sm:left-[44%] md:left-[42%] lg:left-[46%] z-0 overflow-hidden pointer-events-none">
+                  <Image
+                    src={product.image}
+                    alt={product.imageAlt}
+                    fill
+                    priority={false}
+                    className="object-cover object-center sm:object-right transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 768px) 65vw, (max-width: 1280px) 30vw, 25vw"
+                  />
+                  {/* Smooth edge blend on the left of the image connecting into the white text background */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-y-0 left-0 w-20 sm:w-28 md:w-32 bg-gradient-to-r from-white via-white/80 to-transparent z-1"
+                  />
+                </div>
 
-                        {/* Title & Category */}
-                        <div className="flex items-center gap-2.5">
-                          <div
-                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${product.letterBg} text-xs font-bold text-white shadow-sm`}
-                            aria-hidden="true"
-                          >
-                            {product.letter}
-                          </div>
-                          <h3 className="text-xl font-bold text-slate-900 transition-colors group-hover:text-[#FF7A1A]">
-                            {product.name}
-                          </h3>
-                        </div>
-
-                        <p className="mt-2 text-xs font-semibold text-slate-700">
-                          {product.category}
-                        </p>
-
-                        <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-slate-600">
-                          {product.summary}
-                        </p>
-                      </div>
-
-                      {/* CTA Link matching reference pill style */}
-                      <div className="mt-5 pt-2">
-                        <Link
-                          href={`/products/${product.id}`}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-[#FF7A1A] bg-white px-4 py-1.5 text-xs font-bold text-[#FF7A1A] shadow-sm transition-all hover:bg-[#FF7A1A] hover:text-white"
-                        >
-                          <span>Learn More</span>
-                          <span aria-hidden="true">→</span>
-                        </Link>
-                      </div>
+                {/* Left Content Area (Pure crisp white background behind text) */}
+                <div className="relative z-10 flex w-full sm:w-[54%] md:w-[56%] lg:w-[52%] flex-col justify-between p-6 sm:p-7 bg-white/95 sm:bg-transparent">
+                  <div>
+                    {/* Status Pill Badge */}
+                    <div className="mb-4">
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
+                          product.status === 'Live'
+                            ? 'bg-emerald-500 text-white shadow-sm'
+                            : 'bg-[#FF7A1A] text-white shadow-sm'
+                        }`}
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+                        {product.status}
+                      </span>
                     </div>
 
-                    {/* Right Column: Product Image */}
-                    <div className="relative h-48 w-full sm:h-auto sm:w-[45%] shrink-0 overflow-hidden bg-slate-50 border-t sm:border-t-0 sm:border-l border-slate-100 flex items-center justify-center p-3">
-                      <div className="relative h-full w-full">
-                        <Image
-                          src={product.image}
-                          alt={product.imageAlt}
-                          fill
-                          className="object-contain transition-transform duration-500 group-hover:scale-105"
-                          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 45vw, 30vw"
-                        />
-                      </div>
+                    {/* Product Name */}
+                    <h3 className="text-2xl font-extrabold tracking-tight text-slate-900 transition-colors group-hover:text-[#FF7A1A]">
+                      {product.name}
+                    </h3>
+
+                    {/* Category subtitle */}
+                    <p className="mt-1 text-xs font-bold text-slate-700">
+                      {product.category}
+                    </p>
+
+                    {/* Summary text - revealed on hover */}
+                    <div className="overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:group-hover:max-h-36 md:group-hover:opacity-100">
+                      <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-slate-600">
+                        {product.summary}
+                      </p>
                     </div>
-                  </article>
-                ))}
-              </div>
+                  </div>
+
+                  {/* Learn More Pill Button - revealed on hover */}
+                  <div className="mt-6 pt-1 overflow-hidden transition-all duration-500 md:mt-0 md:max-h-0 md:opacity-0 md:group-hover:mt-6 md:group-hover:max-h-16 md:group-hover:opacity-100">
+                    <Link
+                      href={`/products/${product.id}`}
+                      className="anim-link inline-flex items-center gap-1.5 rounded-full border border-[#FF7A1A] bg-white px-4 py-1.5 text-xs font-bold text-[#FF7A1A] shadow-sm transition-all duration-500 hover:bg-black hover:text-white hover:border-black"
+                    >
+                      <span>Learn More</span>
+                      <span className="arrow-icon" aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </div>
+              </article>
+              </ScrollReveal>
             ))}
           </div>
 
@@ -1056,7 +1051,7 @@ export default function ProductSection() {
             </div>
             <Link
               href="/contact#enquiry-form"
-              className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+              className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500 hover:scale-[1.02]"
             >
               DISCUSS A PROJECT
             </Link>
@@ -1162,7 +1157,7 @@ export function ProductDetail({ productId }: { productId: string }) {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href={`/contact?product=${encodeURIComponent(product.name)}&request=${encodeURIComponent(product.request)}`}
-                className="rounded-lg bg-[#FF7A1A] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-[#EA6608]"
+                className="rounded-lg bg-[#FF7A1A] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-black hover:text-white"
               >
                 {product.action}
               </Link>
@@ -1205,7 +1200,7 @@ export function ProductDetail({ productId }: { productId: string }) {
             <div className="flex shrink-0 flex-wrap gap-3">
               <Link
                 href={`/contact?product=${encodeURIComponent(product.name)}&request=${encodeURIComponent(product.request)}`}
-                className="rounded-lg bg-[#FF7A1A] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#EA6608]"
+                className="rounded-lg bg-[#FF7A1A] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-black hover:text-white"
               >
                 {product.action}
               </Link>
@@ -1227,17 +1222,17 @@ export function ProductDetail({ productId }: { productId: string }) {
               Your business. Your workflow. Our engineering.
             </p>
             <h2 className="mt-3 max-w-2xl text-2xl font-extrabold tracking-tight text-slate-900">
-              Don’t Just Adapt Your Business to Software. Find Software That Fits Your Business.
+              Donâ€™t Just Adapt Your Business to Software. Find Software That Fits Your Business.
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
-              Every business operates differently. If your requirements go beyond our existing products, let’s explore how we can build or customize a solution around your operational needs.
+              Every business operates differently. If your requirements go beyond our existing products, letâ€™s explore how we can build or customize a solution around your operational needs.
             </p>
           </div>
           <Link
             href={`/contact?product=${encodeURIComponent(product.name)}&request=${encodeURIComponent('Requirements discussion')}`}
-            className="shrink-0 rounded-lg bg-[#FF7A1A] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#EA6608]"
+            className="shrink-0 rounded-lg bg-[#FF7A1A] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-black hover:text-white"
           >
-            LET&apos;S DISCUSS YOUR REQUIREMENTS →
+            LET&apos;S DISCUSS YOUR REQUIREMENTS â†’
           </Link>
         </div>
       </section>
@@ -1287,7 +1282,7 @@ function ExpandedProductDetail({ product }: { product: ProductItem }) {
             </div>
             <Link
               href={navigationCtaHref}
-              className="shrink-0 rounded-lg bg-[#FF7A1A] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#EA6608] sm:text-sm"
+              className="shrink-0 rounded-lg bg-[#FF7A1A] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-black hover:text-white sm:text-sm"
             >
               {content.navigationCtaLabel ?? 'Book a Demo'}
             </Link>
@@ -1325,7 +1320,7 @@ function ExpandedProductDetail({ product }: { product: ProductItem }) {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href={heroPrimaryHref}
-                className="rounded-lg bg-[#FF7A1A] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#EA6608]"
+                className="rounded-lg bg-[#FF7A1A] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-black hover:text-white"
               >
                 {content.heroPrimaryLabel ?? 'Book a Demo'}
               </Link>
@@ -1334,7 +1329,7 @@ function ExpandedProductDetail({ product }: { product: ProductItem }) {
                 className="inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#FFAA55]"
               >
                 {content.heroSecondaryLabel ?? 'Explore the Platform'}
-                {content.heroSecondaryArrow !== false && <span aria-hidden="true">→</span>}
+                {content.heroSecondaryArrow !== false && <span aria-hidden="true">â†’</span>}
               </a>
             </div>
           </div>
@@ -1354,7 +1349,7 @@ function ExpandedProductDetail({ product }: { product: ProductItem }) {
             {content.benefits.map((benefit, index) => (
               <article
                 key={benefit.title}
-                className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#FF7A1A]/50 hover:shadow-lg"
+                className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[#FF7A1A]/50 hover:shadow-lg"
               >
                 <span className="text-sm font-extrabold tracking-widest text-[#FF7A1A]">
                   0{index + 1}
@@ -1391,7 +1386,7 @@ function ExpandedProductDetail({ product }: { product: ProductItem }) {
             {content.aboutCta && (
               <Link
                 href={aboutCtaHref}
-                className="mt-7 inline-flex rounded-lg bg-[#FF7A1A] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#EA6608]"
+                className="mt-7 inline-flex rounded-lg bg-[#FF7A1A] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-black hover:text-white"
               >
                 {content.aboutCta}
               </Link>
@@ -1425,7 +1420,7 @@ function ExpandedProductDetail({ product }: { product: ProductItem }) {
               <article
                 key={capability.title}
                 id={capability.anchor}
-                className="group scroll-mt-28 rounded-xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#FF7A1A]/50 hover:shadow-lg"
+                className="group scroll-mt-28 rounded-xl border border-slate-200 bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[#FF7A1A]/50 hover:shadow-lg"
               >
                 <p className="text-sm font-extrabold tracking-widest text-[#FF7A1A]">
                   {String(index + 1).padStart(2, '0')}
@@ -1542,7 +1537,7 @@ function ExpandedProductDetail({ product }: { product: ProductItem }) {
                     ? item.question
                     : (current) => current === item.question ? null : current);
                 }}
-                className={`group overflow-hidden rounded-xl border transition-colors duration-300 ${
+                className={`group overflow-hidden rounded-xl border transition-colors duration-500 ${
                   content.branches
                     ? 'border-white/15 bg-white/5 hover:border-[#FF7A1A]/60 open:border-[#FF7A1A] open:bg-white/10'
                     : 'border-slate-200 bg-slate-50 hover:border-[#0A1230]/50 open:border-[#0A1230] open:bg-white'
@@ -1597,7 +1592,7 @@ function ExpandedProductDetail({ product }: { product: ProductItem }) {
           </div>
           <Link
             href={bannerCtaHref}
-            className="shrink-0 rounded-lg bg-[#FF7A1A] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#EA6608]"
+            className="shrink-0 rounded-lg bg-[#FF7A1A] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-black hover:text-white"
           >
             {content.bannerCta}
           </Link>

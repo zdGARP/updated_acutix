@@ -33,8 +33,8 @@ export default function IndustryExpertise() {
               whileHover={{ y: -5, scale: 1.02 }}
               className="p-6 md:p-8 bg-gray-900 border border-white/5 rounded-3xl flex flex-col items-center justify-center gap-4 hover:bg-gray-800 transition-all group cursor-pointer shadow-lg"
             >
-              <div className={`w-16 h-16 rounded-full bg-gray-950 flex items-center justify-center border border-gray-800 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] ${ind.shadow}`}>
-                <ind.icon className={`w-8 h-8 text-gray-500 transition-colors duration-300 ${ind.color}`} />
+              <div className={`w-16 h-16 rounded-full bg-gray-950 flex items-center justify-center border border-gray-800 transition-all duration-500 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] ${ind.shadow}`}>
+                <ind.icon className={`w-8 h-8 text-gray-500 transition-colors duration-500 ${ind.color}`} />
               </div>
               <h4 className="text-white font-semibold text-center group-hover:text-white transition-colors">{ind.name}</h4>
             </motion.div>

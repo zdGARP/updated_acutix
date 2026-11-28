@@ -31,9 +31,9 @@ export default function WhyChooseUs() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
               whileHover={{ y: -3 }}
-              className="group rounded-2xl border border-white/10 bg-white/10 p-8 shadow-lg backdrop-blur-md transition-all duration-300 hover:border-[#FFAA55]/70 hover:bg-white/15"
+              className="group rounded-2xl border border-white/10 bg-white/10 p-8 shadow-lg backdrop-blur-md transition-all duration-500 hover:border-[#FFAA55]/70 hover:bg-white/15"
             >
-              <div className="w-14 h-14 bg-gray-800 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-6 group-hover:scale-110 transition-transform duration-300 shadow-xl border border-gray-700">
+              <div className="w-14 h-14 bg-gray-800 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-6 group-hover:scale-110 transition-transform duration-500 shadow-xl border border-gray-700">
                 <reason.icon className="h-7 w-7 text-[#FFAA55] transition-colors group-hover:text-white" />
               </div>
               <h3 className="mb-3 text-xl font-bold text-white transition-colors group-hover:text-[#FFAA55]">{reason.title}</h3>

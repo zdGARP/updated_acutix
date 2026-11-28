@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, X } from 'lucide-react';
 import HeroVisual from '@/components/HeroVisual';
+import ScrollReveal from '@/components/ScrollReveal';
 
 interface BlogPost {
   id: string;
@@ -24,7 +25,7 @@ const blogPosts: BlogPost[] = [
     category: 'AI & Emerging Tech',
     title: 'Why Do We Need an AI Expert System in 2025?',
     summary:
-      'In 2025, AI expert systems are essential for industries demanding transparency, reliability, and rule-based control. Unlike black-box AI models, expert systems offer explainability, making them ideal for regulated domains like healthcare, finance, and aviation. In areas with limited data but rich domain knowledge — such as civil engineering — expert systems leverage rule-based logic for real-time, auditable decision-making. Their predictable behavior suits safety-critical applications like robotics and aerospace. With the rise of neuro-symbolic AI, these systems blend the strengths of symbolic logic with neural networks, offering both accuracy and accountability.',
+      'In 2025, AI expert systems are essential for industries demanding transparency, reliability, and rule-based control. Unlike black-box AI models, expert systems offer explainability, making them ideal for regulated domains like healthcare, finance, and aviation. In areas with limited data but rich domain knowledge â€” such as civil engineering â€” expert systems leverage rule-based logic for real-time, auditable decision-making. Their predictable behavior suits safety-critical applications like robotics and aerospace. With the rise of neuro-symbolic AI, these systems blend the strengths of symbolic logic with neural networks, offering both accuracy and accountability.',
     date: 'February 2025',
   },
   {
@@ -60,7 +61,7 @@ const blogPosts: BlogPost[] = [
     category: 'Business Technology',
     title: 'Is Agentic AI Killing Developer Jobs?',
     summary:
-      'Agentic AI systems automate repetitive tasks like boilerplate coding, test generation, and performance optimization. They now plan and execute complex development cycles, raising concerns about job security for low-skill roles. However, skilled developers remain crucial — not just as coders but as orchestrators, architects, and domain experts. Future roles will focus on AI-augmented workflows, system design, and cross-domain knowledge integration.',
+      'Agentic AI systems automate repetitive tasks like boilerplate coding, test generation, and performance optimization. They now plan and execute complex development cycles, raising concerns about job security for low-skill roles. However, skilled developers remain crucial â€” not just as coders but as orchestrators, architects, and domain experts. Future roles will focus on AI-augmented workflows, system design, and cross-domain knowledge integration.',
     date: 'December 2024',
   },
   {
@@ -69,7 +70,7 @@ const blogPosts: BlogPost[] = [
     category: 'Software Development',
     title: '5 AI Tools to Create Websites Effortlessly',
     summary:
-      'AI is revolutionizing website creation. Tools like WIX ADI and Framer AI offer instant layout generation from prompts. Durable is ideal for small businesses, delivering websites in under 2 minutes. 10Web empowers WordPress users with AI-powered migration and building tools, while Bookmark’s AIDA allows full customization with AI assistance. These tools make web design faster, easier, and more intuitive.',
+      'AI is revolutionizing website creation. Tools like WIX ADI and Framer AI offer instant layout generation from prompts. Durable is ideal for small businesses, delivering websites in under 2 minutes. 10Web empowers WordPress users with AI-powered migration and building tools, while Bookmarkâ€™s AIDA allows full customization with AI assistance. These tools make web design faster, easier, and more intuitive.',
     date: 'November 2024',
   },
   {
@@ -88,7 +89,7 @@ const blogPosts: BlogPost[] = [
     category: 'AI & Emerging Tech',
     title: 'What Are Large Video Models (LVMs)?',
     summary:
-      'LVMs are powerful AI models built to process, understand, and generate video content. They handle multimodal inputs — video, audio, and text — enabling sophisticated applications in video summarization, surveillance, and sports analytics. Their temporal awareness allows them to track motion and events over time. Trained on massive datasets, LVMs are revolutionizing how machines understand dynamic visual content.',
+      'LVMs are powerful AI models built to process, understand, and generate video content. They handle multimodal inputs â€” video, audio, and text â€” enabling sophisticated applications in video summarization, surveillance, and sports analytics. Their temporal awareness allows them to track motion and events over time. Trained on massive datasets, LVMs are revolutionizing how machines understand dynamic visual content.',
     date: 'October 2024',
   },
   {
@@ -97,7 +98,7 @@ const blogPosts: BlogPost[] = [
     category: 'Software Development',
     title: 'Why Choose Node.js Over Spring Boot?',
     summary:
-      'Node.js excels in real-time, I/O-heavy applications thanks to its non-blocking, event-driven model. Its use of JavaScript across the stack allows rapid development and unified logic. However, Spring Boot is better suited for enterprise systems requiring transaction control, strong type safety, and robust security features. Choose based on your app’s performance, scale, and existing tech stack.',
+      'Node.js excels in real-time, I/O-heavy applications thanks to its non-blocking, event-driven model. Its use of JavaScript across the stack allows rapid development and unified logic. However, Spring Boot is better suited for enterprise systems requiring transaction control, strong type safety, and robust security features. Choose based on your appâ€™s performance, scale, and existing tech stack.',
     date: 'October 2024',
   },
 ];
@@ -145,7 +146,7 @@ export default function BlogPosts() {
               <div className="mt-8">
                 <a
                   href="#articles-grid"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
                 >
                   <span>READ LATEST ARTICLES</span>
                   <ArrowRight className="h-4 w-4" />
@@ -191,9 +192,10 @@ export default function BlogPosts() {
           </div>
 
           {/* Featured / Active Domain Article Card (#0A1230) */}
+          <ScrollReveal direction="up">
           <div className="mt-10 rounded-2xl bg-[#0A1230] border border-[#18295E] p-8 text-white shadow-xl relative overflow-hidden">
             <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-2">
-              {activeCategory === 'All Articles' ? 'FEATURED • TECHNOLOGY IN PRACTICE' : `FEATURED IN ${activeCategory.toUpperCase()}`}
+              {activeCategory === 'All Articles' ? 'FEATURED â€¢ TECHNOLOGY IN PRACTICE' : `FEATURED IN ${activeCategory.toUpperCase()}`}
             </p>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-white max-w-2xl leading-tight">
               {currentFeaturedPost.title}
@@ -204,7 +206,7 @@ export default function BlogPosts() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
                 onClick={() => setSelectedPost(currentFeaturedPost)}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-all"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-all"
               >
                 <span>READ ARTICLE</span>
                 <ArrowRight className="h-4 w-4" />
@@ -217,6 +219,7 @@ export default function BlogPosts() {
               </a>
             </div>
           </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -233,53 +236,56 @@ export default function BlogPosts() {
             Practical guides and perspectives from the world of technology.
           </p>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredPosts.map((post) => (
-              <div
-                key={post.id}
-                className="bg-[#101D48] rounded-xl border border-[#18295E] overflow-hidden flex flex-col justify-between hover:border-[#1E2E62] transition-colors group"
-              >
-                <div>
-                  {/* Blog Thumbnail Image */}
-                  <div className="relative aspect-[16/10] w-full bg-[#0A1230] overflow-hidden">
-                    <Image
-                      src={post.image}
-                      alt={post.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    />
-                  </div>
-
-                  <div className="p-6">
-                    <div className="flex items-center justify-between mb-3 text-[10px]">
-                      <span className="rounded bg-[#152352] px-2 py-0.5 text-slate-300 font-semibold border border-[#18295E]">
-                        {post.category}
-                      </span>
-                      <span className="text-slate-400">{post.date}</span>
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+            {filteredPosts.map((post, idx) => (
+              <ScrollReveal key={post.id} direction={idx % 2 === 0 ? 'right' : 'left'} delay={(idx % 3) * 0.08}>
+                <div
+                  className="bg-[#101D48] rounded-xl border border-[#18295E] overflow-hidden flex flex-col justify-between hover:border-[#FF7A1A]/50 transition-all duration-500 group"
+                >
+                  <div>
+                    {/* Blog Thumbnail Image */}
+                    <div className="relative aspect-[16/10] w-full bg-[#0A1230] overflow-hidden">
+                      <Image
+                        src={post.image}
+                        alt={post.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      />
                     </div>
 
-                    <h3 className="text-base font-bold text-white group-hover:text-[#FF7A1A] transition-colors leading-snug">
-                      {post.title}
-                    </h3>
-                    <p className="mt-2.5 text-xs text-slate-400 leading-relaxed line-clamp-3">
-                      {post.summary}
-                    </p>
-                  </div>
-                </div>
+                    <div className="p-6">
+                      <div className="flex items-center justify-between mb-3 text-[10px]">
+                        <span className="rounded bg-[#152352] px-2 py-0.5 text-slate-300 font-semibold border border-[#18295E]">
+                          {post.category}
+                        </span>
+                        <span className="text-slate-400">{post.date}</span>
+                      </div>
 
-                <div className="px-6 pb-6 pt-0">
-                  <div className="pt-4 border-t border-[#18295E]">
-                    <button
-                      onClick={() => setSelectedPost(post)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF7A1A] hover:underline"
-                    >
-                      <span>READ ARTICLE</span>
-                      <ArrowRight className="h-3 w-3" />
-                    </button>
+                      <h3 className="text-base font-bold text-white group-hover:text-[#FF7A1A] transition-colors duration-500 leading-snug">
+                        {post.title}
+                      </h3>
+                      <div className="overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:group-hover:max-h-36 md:group-hover:opacity-100">
+                        <p className="mt-2.5 text-xs text-slate-400 leading-relaxed line-clamp-3">
+                          {post.summary}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="px-6 pb-6 pt-0 overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:pb-0 md:group-hover:max-h-20 md:group-hover:opacity-100 md:group-hover:pb-6">
+                    <div className="pt-4 border-t border-[#18295E]">
+                      <button
+                        onClick={() => setSelectedPost(post)}
+                        className="anim-link inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF7A1A]"
+                      >
+                        <span>READ ARTICLE</span>
+                        <ArrowRight className="arrow-icon h-3 w-3" />
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -287,6 +293,7 @@ export default function BlogPosts() {
 
       {/* 4. Have a Technology Topic in Mind? (Light Background) */}
       <section className="py-14 px-6 bg-white border-b border-slate-200">
+        <ScrollReveal direction="up">
         <div className="container mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-6 text-left">
           <div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
@@ -298,11 +305,12 @@ export default function BlogPosts() {
           </div>
           <Link
             href="/contact"
-            className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+            className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
           >
             CONNECT OUR TEAM &rarr;
           </Link>
         </div>
+        </ScrollReveal>
       </section>
 
       {/* Article Reading Modal */}
@@ -325,7 +333,7 @@ export default function BlogPosts() {
               <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 bg-slate-50">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF7A1A] block">
-                    {selectedPost.category} • {selectedPost.date}
+                    {selectedPost.category} â€¢ {selectedPost.date}
                   </span>
                   <h3 className="font-bold text-slate-900 text-lg">{selectedPost.title}</h3>
                 </div>
@@ -359,7 +367,7 @@ export default function BlogPosts() {
                 <span className="text-xs text-slate-500 font-medium">Have questions on this topic?</span>
                 <Link
                   href="/contact"
-                  className="rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white"
+                  className="rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white"
                 >
                   DISCUSS WITH US
                 </Link>

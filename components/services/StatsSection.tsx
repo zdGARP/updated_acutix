@@ -74,7 +74,7 @@ export default function StatsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="flex min-h-[180px] flex-col justify-center rounded-lg border border-white/10 bg-white/10 p-6 backdrop-blur-sm transition-all duration-300 hover:border-[#FFAA55]/70 md:p-8"
+              className="flex min-h-[180px] flex-col justify-center rounded-lg border border-white/10 bg-white/10 p-6 backdrop-blur-sm transition-all duration-500 hover:border-[#FFAA55]/70 md:p-8"
             >
               <Counter value={stat.value} suffix={stat.suffix} />
               <div className="text-gray-400 font-bold text-xs md:text-sm uppercase tracking-wider mb-2 leading-snug">{stat.label}</div>

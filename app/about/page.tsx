@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import AboutSection from '@/components/AboutSection';
 
 export const metadata: Metadata = {

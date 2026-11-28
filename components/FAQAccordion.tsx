@@ -62,7 +62,7 @@ export default function FAQAccordion({
                     setOpenIndex((current) => current === index ? null : current);
                   }
                 }}
-                className={`overflow-hidden rounded-xl border transition-colors duration-300 ${
+                className={`overflow-hidden rounded-xl border transition-colors duration-500 ${
                   isOpen
                     ? 'border-[#0A1230] bg-white shadow-sm'
                     : 'border-transparent bg-[#F4F4F4] hover:border-[#0A1230]/50'

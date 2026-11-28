@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import Link from 'next/link';
@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import HorizontalMarquee from '@/components/HorizontalMarquee';
 import HeroVisual from '@/components/HeroVisual';
+import ScrollReveal from '@/components/ScrollReveal';
 
 const whyAcutixPoints = [
   {
@@ -133,7 +134,7 @@ const applicationSteps = [
   {
     step: '02',
     title: 'Apply',
-    description: 'Submit your résumé and the information the listing requests.',
+    description: 'Submit your rÃ©sumÃ© and the information the listing requests.',
     icon: Send
   },
   {
@@ -176,14 +177,14 @@ export default function CareersSection() {
                     const el = document.getElementById('opportunities');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
                 >
                   <span>EXPLORE OPPORTUNITIES</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 <Link
                   href="/contact#enquiry-form"
-                  className="inline-flex items-center rounded-lg border border-[#18295E] bg-[#101D48]/50 hover:bg-[#101D48] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors"
+                  className="inline-flex items-center rounded-lg border border-[#18295E] bg-[#101D48]/50 hover:bg-white hover:text-black px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all duration-500"
                 >
                   CONTACT US
                 </Link>
@@ -198,9 +199,9 @@ export default function CareersSection() {
       <section className="py-20 px-6 bg-slate-50 border-b border-slate-200">
         <div className="container mx-auto max-w-7xl">
           {/* Top Row: Two-column layout matching design template */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-12 border-b border-slate-200">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start pb-12 border-b border-slate-200">
             {/* Left Column: Eyebrow + Main Heading */}
-            <div className="lg:col-span-7 text-left">
+            <div className="lg:col-span-7 lg:sticky lg:top-28 text-left">
               <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-3">
                 WHY CHOOSE ACUTIX
               </p>
@@ -221,10 +222,10 @@ export default function CareersSection() {
                     const el = document.getElementById('opportunities');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF7A1A] hover:text-[#EA6608] transition-colors"
+                  className="anim-link group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF7A1A] transition-colors duration-500"
                 >
                   <span>EXPLORE OPPORTUNITIES</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="arrow-icon h-4 w-4" />
                 </button>
               </div>
             </div>
@@ -281,7 +282,7 @@ export default function CareersSection() {
                         alt={image.alt}
                         fill
                         sizes="(max-width: 640px) 224px, 256px"
-                        className={`${image.contain ? 'bg-white object-contain p-2' : 'object-cover'} transition-transform duration-300 group-hover:scale-105`}
+                        className={`${image.contain ? 'bg-white object-contain p-2' : 'object-cover'} transition-transform duration-500 group-hover:scale-105`}
                       />
                     </div>
                   ))}
@@ -305,35 +306,36 @@ export default function CareersSection() {
             Open positions, internship programmes, and academic collaboration with our engineering team.
           </p>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
             {opportunities.map((opp, idx) => (
-              <div
-                key={idx}
-                className="rounded-xl border border-[#18295E] bg-[#101D48] overflow-hidden flex flex-col justify-between hover:border-[#1E2E62] transition-colors"
-              >
-                <div className="relative aspect-[16/9] w-full bg-[#0A1230]">
-                  <Image
-                    src={opp.image}
-                    alt={opp.title}
-                    fill
-                    className="object-cover"
-                  />
-                  <div className="absolute top-3 right-3 bg-[#0A1230]/80 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-white/20 text-[10px] font-bold uppercase tracking-wider text-[#FF7A1A]">
-                    {opp.badge}
+              <ScrollReveal key={idx} direction={idx % 2 === 0 ? 'right' : 'left'} delay={idx * 0.08}>
+                <div className="group rounded-xl border border-[#18295E] bg-[#101D48] overflow-hidden flex flex-col justify-between hover:border-[#FF7A1A]/50 transition-all duration-500">
+                  <div className="relative aspect-[16/9] w-full bg-[#0A1230] overflow-hidden">
+                    <Image
+                      src={opp.image}
+                      alt={opp.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute top-3 right-3 bg-[#0A1230]/80 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-white/20 text-[10px] font-bold uppercase tracking-wider text-[#FF7A1A]">
+                      {opp.badge}
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <h3 className="text-base font-bold text-white group-hover:text-[#FF7A1A] transition-colors duration-500 mb-1">{opp.title}</h3>
+                    <div className="overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:group-hover:max-h-32 md:group-hover:opacity-100">
+                      <p className="mt-2 text-xs text-slate-400 leading-relaxed min-h-[48px]">{opp.description}</p>
+                    </div>
                   </div>
                 </div>
-                <div className="p-6">
-                  <h3 className="text-base font-bold text-white mb-2">{opp.title}</h3>
-                  <p className="text-xs text-slate-400 leading-relaxed min-h-[48px]">{opp.description}</p>
-                </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
 
           <div className="mt-8">
             <Link
               href="/contact?service=Careers%20or%20internship"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
             >
               <span>ENQUIRE ABOUT OPPORTUNITIES</span>
               <ArrowRight className="h-4 w-4" />
@@ -365,10 +367,10 @@ export default function CareersSection() {
               <div className="mt-4">
                 <Link
                   href="/contact?service=Careers%20or%20internship"
-                  className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF7A1A] hover:text-[#EA6608] transition-colors"
+                  className="anim-link group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF7A1A] transition-colors duration-500"
                 >
                   <span>ENQUIRE ABOUT ROLES</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="arrow-icon h-4 w-4" />
                 </Link>
               </div>
             </div>
@@ -399,66 +401,63 @@ export default function CareersSection() {
         </div>
       </section>
 
-      {/* 5. How to Apply (Dark Blue Background #0A1230) */}
+      {/* 5. How to Apply (Dark Blue Background #0A1230) - Sticky Left Tab */}
       <section className="bg-[#0A1230] py-20 px-6 text-white border-y border-[#152352]">
         <div className="container mx-auto max-w-7xl">
-          {/* Top Row: Two-column layout matching design template */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-12 border-b border-[#18295E]/70">
-            {/* Left Column: Eyebrow + Main Heading */}
-            <div className="lg:col-span-7 text-left">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-3">
-                OUR APPLICATION PROCESS
-              </p>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-                How to Apply
-              </h2>
-            </div>
-
-            {/* Right Column: Paragraph + Action Link */}
-            <div className="lg:col-span-5 text-left flex flex-col justify-between h-full pt-1">
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                A transparent process designed for fairness, clarity, and constructive feedback. From reviewing open listings to code evaluations and team syncs.
-              </p>
-              <div className="mt-4">
-                <Link
-                  href="/contact?service=Careers%20or%20internship"
-                  className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF7A1A] hover:text-[#FFAA55] transition-colors"
-                >
-                  <span>APPLY NOW</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Row: Horizontal strip of 4 steps with vertical dividers (No Boxes!) */}
-          <div className="pt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-[#18295E]">
-            {applicationSteps.map((step, idx) => {
-              const StepIcon = step.icon;
-              return (
-                <div
-                  key={step.step}
-                  className={`flex flex-col items-start lg:px-6 text-left ${idx === 0 ? 'lg:pl-0' : ''} ${idx === applicationSteps.length - 1 ? 'lg:pr-0' : ''}`}
-                >
-                  <div className="flex items-center gap-2.5 mb-3">
-                    <StepIcon className="h-6 w-6 text-[#FF7A1A] flex-shrink-0" />
-                    <span className="text-xs font-mono font-bold text-[#FF7A1A]">STEP {step.step}</span>
-                  </div>
-                  <h4 className="text-sm font-bold text-white leading-snug">
-                    {step.title}
-                  </h4>
-                  <p className="mt-2 text-xs text-slate-400 leading-relaxed">
-                    {step.description}
-                  </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-28 text-left">
+              <ScrollReveal direction="right">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-3">
+                  OUR APPLICATION PROCESS
+                </p>
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                  How to Apply
+                </h2>
+                <p className="mt-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+                  A transparent process designed for fairness, clarity, and constructive feedback. From reviewing open listings to code evaluations and team syncs.
+                </p>
+                <div className="mt-6">
+                  <Link
+                    href="/contact?service=Careers%20or%20internship"
+                    className="anim-link group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF7A1A] hover:text-[#FFAA55] transition-colors duration-500"
+                  >
+                    <span>APPLY NOW</span>
+                    <ArrowRight className="arrow-icon h-4 w-4" />
+                  </Link>
                 </div>
-              );
-            })}
+              </ScrollReveal>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4">
+              {applicationSteps.map((step, idx) => {
+                const StepIcon = step.icon;
+                return (
+                  <ScrollReveal key={step.step} direction="up" delay={idx * 0.08}>
+                    <div className="group flex items-start gap-4 rounded-2xl border border-[#18295E] bg-[#101D48]/60 p-5 transition-all duration-500 hover:border-[#FF7A1A]/60 hover:bg-[#101D48]">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FF7A1A]/15 text-[#FF7A1A] transition-transform duration-500 group-hover:scale-110">
+                        <StepIcon className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <span className="text-[11px] font-mono font-bold text-[#FF7A1A]">STEP {step.step}</span>
+                        <h4 className="mt-0.5 text-base font-bold text-white transition-colors duration-500 group-hover:text-[#FF7A1A]">
+                          {step.title}
+                        </h4>
+                        <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                          {step.description}
+                        </p>
+                      </div>
+                    </div>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
       {/* 6. Ready to Take the Next Step? (Light Background) */}
       <section className="py-14 px-6 bg-white border-b border-slate-200">
+        <ScrollReveal direction="up">
         <div className="container mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-6 text-left">
           <div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
@@ -470,11 +469,12 @@ export default function CareersSection() {
           </div>
           <Link
             href="/contact?service=Careers%20or%20internship"
-            className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+            className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
           >
             VIEW OPEN POSITIONS &rarr;
           </Link>
         </div>
+        </ScrollReveal>
       </section>
 
     </div>

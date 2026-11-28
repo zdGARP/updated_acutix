@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import HorizontalMarquee from '@/components/HorizontalMarquee';
 import HeroVisual from '@/components/HeroVisual';
+import ScrollReveal from '@/components/ScrollReveal';
 
 const capabilities = [
   {
@@ -113,7 +114,7 @@ export default function AboutSection() {
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
                   href="#who-we-are"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
                 >
                   <span>WHO WE ARE</span>
                   <ArrowRight className="h-4 w-4" />
@@ -185,6 +186,7 @@ export default function AboutSection() {
             A message from leadership
           </h2>
 
+          <ScrollReveal direction="up">
           <div className="rounded-2xl border border-[#18295E] bg-[#101D48] p-8 shadow-xl flex flex-col md:flex-row gap-6 items-start md:items-center">
             <div className="flex-shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-[#FF7A1A]/40 relative bg-[#0A1230] shadow-md">
               <Image
@@ -207,6 +209,7 @@ export default function AboutSection() {
               </p>
             </div>
           </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -227,16 +230,17 @@ export default function AboutSection() {
             {capabilities.map((cap, idx) => {
               const Icon = cap.icon;
               return (
-                <div
-                  key={idx}
-                  className="rounded-xl border border-slate-200 bg-slate-50 p-6 shadow-sm flex flex-col justify-between"
-                >
-                  <div>
-                    <Icon className="h-5 w-5 text-[#FF7A1A] mb-3" />
-                    <h3 className="text-sm font-bold text-slate-900 mb-1.5">{cap.title}</h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">{cap.description}</p>
+                <ScrollReveal key={idx} direction={idx % 2 === 0 ? 'right' : 'left'} delay={idx * 0.08}>
+                  <div
+                    className="group rounded-xl border border-slate-200 bg-slate-50 p-6 shadow-sm flex flex-col justify-between h-full transition-all duration-500 hover:shadow-lg hover:border-[#FF7A1A]/50"
+                  >
+                    <div>
+                      <Icon className="h-5 w-5 text-[#FF7A1A] mb-3 transition-transform duration-500 group-hover:scale-110" />
+                      <h3 className="text-sm font-bold text-slate-900 mb-1.5 group-hover:text-[#FF7A1A] transition-colors duration-500">{cap.title}</h3>
+                      <p className="text-xs text-slate-600 leading-relaxed">{cap.description}</p>
+                    </div>
                   </div>
-                </div>
+                </ScrollReveal>
               );
             })}
           </div>
@@ -244,14 +248,14 @@ export default function AboutSection() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500"
             >
               <span>EXPLORE OUR PRODUCTS</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/services"
-              className="inline-flex items-center rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 transition-colors"
+              className="inline-flex items-center rounded-lg border border-slate-300 bg-white hover:bg-black hover:text-white hover:border-black px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 transition-all duration-500"
             >
               VIEW OUR SERVICES
             </Link>
@@ -300,7 +304,7 @@ export default function AboutSection() {
       <section className="py-16 px-6 bg-slate-50 border-b border-slate-200">
         <div className="container mx-auto max-w-6xl text-left">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7">
+            <ScrollReveal direction="right" className="lg:col-span-7">
               <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-1">
                 INDUSTRY &amp; ACADEMIA BRIDGE
               </p>
@@ -314,15 +318,15 @@ export default function AboutSection() {
               <div className="mt-6">
                 <Link
                   href="/collaborations"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
                 >
                   <span>EXPLORE COLLABORATION</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
-            </div>
+            </ScrollReveal>
 
-            <div className="lg:col-span-5">
+            <ScrollReveal direction="left" delay={0.12} className="lg:col-span-5">
               <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-slate-200 shadow-md">
                 <Image
                   src="/About us/Together-with-us.jpg"
@@ -331,7 +335,7 @@ export default function AboutSection() {
                   className="object-cover"
                 />
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -379,6 +383,7 @@ export default function AboutSection() {
 
       {/* 8. Let's Start a Conversation (Light Background) */}
       <section className="py-14 px-6 bg-white border-b border-slate-200">
+        <ScrollReveal direction="up">
         <div className="container mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-6 text-left">
           <div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
@@ -390,11 +395,12 @@ export default function AboutSection() {
           </div>
           <Link
             href="/contact"
-            className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+            className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
           >
             GET IN TOUCH &rarr;
           </Link>
         </div>
+        </ScrollReveal>
       </section>
 
     </div>

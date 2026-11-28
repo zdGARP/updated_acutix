@@ -9,7 +9,7 @@ const projects = [
   { id: 2, productId: 'gym-pad', title: 'GymPad', image: '/Products/gympad-fitness-illustration.png', alt: 'Fitness website artwork showing gym equipment and a training promotion', caption: 'Illustrative fitness artwork, not a product interface', category: 'Smart Fitness Management' },
   { id: 3, productId: 'motor-consult', title: 'MotorConsult', image: '/Products/motorconsult-development-illustration.jpg', alt: 'Illustrative photo of a laptop displaying software code in a work setting', caption: 'Illustrative software-development image, not a product interface', category: 'Motor Insurance Workflows' },
   { id: 4, productId: 'box-care', title: 'BoxCare', image: '/Products/boxcare-development-illustration.jpg', alt: 'Illustrative image of a software development workspace with code on multiple screens', caption: 'Illustrative software-development image, not a product interface', category: 'CRM & E-Commerce for Packaging' },
-  { id: 5, productId: 'clinic-cms', title: 'Clinic CMS', image: '/Products/clinic-cms-development-illustration.jpg', alt: 'Illustrative photo of a person working at a desk with software on multiple screens', caption: 'Illustrative software-development image, not a product interface', category: 'General Clinic Administration' },
+  { id: 5, productId: 'clinic-cms', title: 'AcuCare', image: '/Products/clinic-cms-development-illustration.jpg', alt: 'Illustrative photo of a person working at a desk with software on multiple screens', caption: 'Illustrative software-development image, not a product interface', category: 'General Clinic Administration' },
 ];
 
 export default function ShowcaseCarousel() {
@@ -84,7 +84,7 @@ export default function ShowcaseCarousel() {
               <button 
                 key={idx}
                 onClick={() => setIndex(idx)}
-                className={`h-1 w-12 rounded-full transition-all duration-300 ${idx === index ? 'bg-[#FFAA55]' : 'bg-white/55 hover:bg-white'}`}
+                className={`h-1 w-12 rounded-full transition-all duration-500 ${idx === index ? 'bg-[#FFAA55]' : 'bg-white/55 hover:bg-white'}`}
                 aria-label={`Go to slide ${idx + 1}`}
               />
             ))}

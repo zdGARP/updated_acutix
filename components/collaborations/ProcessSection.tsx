@@ -89,7 +89,7 @@ export default function ProcessSection() {
             <button
               key={idx}
               onClick={() => setActiveStep(idx)}
-              className={`w-full text-left flex items-center gap-5 p-4 rounded-2xl border transition-all duration-300 cursor-pointer ${
+              className={`w-full text-left flex items-center gap-5 p-4 rounded-2xl border transition-all duration-500 cursor-pointer ${
                 activeStep === idx
                   ? 'bg-white/5 border-[#FFAA55] shadow-lg shadow-black/10'
                   : 'bg-transparent border-transparent opacity-50 hover:opacity-85'
@@ -107,7 +107,7 @@ export default function ProcessSection() {
               </div>
 
               <div>
-                <h4 className="text-sm font-bold text-white transition-colors duration-300">
+                <h4 className="text-sm font-bold text-white transition-colors duration-500">
                   {step.title}
                 </h4>
                 <p className="text-xs text-gray-500 font-mono mt-0.5">

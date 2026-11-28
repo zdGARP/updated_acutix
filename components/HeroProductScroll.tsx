@@ -142,7 +142,7 @@ export default function HeroProductScroll() {
             <div className="flex flex-wrap gap-4 items-center mt-8">
               <a 
                 href="/contact?product=Custom%20Software&request=Project%20discussion"
-                className="flex items-center gap-2 rounded-lg bg-[#FFAA55] px-6 py-3 text-sm font-bold text-black shadow-lg transition duration-200 hover:scale-105"
+                className="flex items-center gap-2 rounded-lg bg-[#FFAA55] px-6 py-3 text-sm font-bold text-black shadow-lg transition duration-500 hover:scale-105"
               >
                 Discuss a Project <ArrowRight className="w-4 h-4" />
               </a>
@@ -206,13 +206,13 @@ export default function HeroProductScroll() {
             <div className="flex flex-wrap gap-4 items-center mt-8">
               <a 
                 href="/services" 
-                className="inline-flex items-center gap-2 rounded-lg bg-[#FFAA55] px-6 py-3 text-sm font-bold text-black shadow-lg transition duration-200 hover:scale-105"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#FFAA55] px-6 py-3 text-sm font-bold text-black shadow-lg transition duration-500 hover:scale-105"
               >
                 Our Services <ArrowRight className="w-4 h-4" />
               </a>
               <a 
                 href="/blogs" 
-                className="inline-flex items-center gap-2 rounded-lg border border-[#FFAA55]/70 px-6 py-3 text-sm font-bold text-[#FFAA55] transition duration-200 hover:border-white hover:text-white"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#FFAA55]/70 px-6 py-3 text-sm font-bold text-[#FFAA55] transition duration-500 hover:border-white hover:text-white"
               >
                 Read Tech Blogs <ArrowRight className="w-4 h-4" />
               </a>
@@ -271,7 +271,7 @@ export default function HeroProductScroll() {
             <div className="pt-2">
               <a 
                 href="/products" 
-                className="inline-flex items-center gap-2 rounded-lg bg-[#FFAA55] px-6 py-3 text-sm font-bold text-[#111111] transition-all duration-200 hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#FFAA55] px-6 py-3 text-sm font-bold text-[#111111] transition-all duration-500 hover:bg-white"
               >
                 View All Products <ArrowRight className="w-4 h-4" />
               </a>
@@ -322,7 +322,7 @@ export default function HeroProductScroll() {
             <div className="pt-4 flex flex-wrap gap-4 items-center">
               <a 
                 href="/careers" 
-                className="inline-flex items-center gap-2 rounded-lg bg-[#FFAA55] px-6 py-3 text-sm font-bold text-[#111111] shadow-lg transition duration-200 hover:scale-105"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#FFAA55] px-6 py-3 text-sm font-bold text-[#111111] shadow-lg transition duration-500 hover:scale-105"
               >
                 Apply for Internship <ArrowRight className="w-4 h-4" />
               </a>

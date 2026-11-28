@@ -33,7 +33,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="rounded-md border border-[#18295E] bg-[#101D48] p-2.5 text-slate-300 transition-all duration-200 hover:border-[#FF7A1A] hover:text-[#FF7A1A] hover:bg-[#FF7A1A]/10"
+                className="rounded-md border border-[#18295E] bg-[#101D48] p-2.5 text-slate-300 transition-all duration-500 hover:border-[#FF7A1A] hover:text-[#FF7A1A] hover:bg-[#FF7A1A]/10"
               >
                 <FaLinkedin size={16} />
               </a>
@@ -42,7 +42,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="rounded-md border border-[#18295E] bg-[#101D48] p-2.5 text-slate-300 transition-all duration-200 hover:border-[#FF7A1A] hover:text-[#FF7A1A] hover:bg-[#FF7A1A]/10"
+                className="rounded-md border border-[#18295E] bg-[#101D48] p-2.5 text-slate-300 transition-all duration-500 hover:border-[#FF7A1A] hover:text-[#FF7A1A] hover:bg-[#FF7A1A]/10"
               >
                 <FaInstagram size={16} />
               </a>
@@ -93,7 +93,7 @@ const Footer = () => {
                 <li key={index}>
                   <Link
                     href={item.href}
-                    className="inline-block text-xs sm:text-sm text-slate-400 transition-colors duration-200 hover:text-[#FF7A1A]"
+                    className="inline-block text-xs sm:text-sm text-slate-400 transition-colors duration-500 hover:text-[#FF7A1A]"
                   >
                     {item.text}
                   </Link>

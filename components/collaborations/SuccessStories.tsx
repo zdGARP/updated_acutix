@@ -147,7 +147,7 @@ export default function SuccessStories() {
               <button
                 key={idx}
                 onClick={() => setActiveIdx(idx)}
-                className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                className={`w-2.5 h-2.5 rounded-full transition-all duration-500 ${
                   activeIdx === idx ? 'w-6 bg-cyan-400' : 'bg-white/20'
                 }`}
                 style={{

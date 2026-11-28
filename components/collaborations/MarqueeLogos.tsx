@@ -44,10 +44,10 @@ export default function MarqueeLogos() {
           {marqueeItems.map((item, idx) => (
             <div
               key={idx}
-              className="flex items-center space-x-4 bg-white/5 border border-white/10 hover:border-[#FFAA55] hover:bg-white/10 rounded-2xl px-6 py-3.5 backdrop-blur-md transition-all duration-300 group shadow-md"
+              className="flex items-center space-x-4 bg-white/5 border border-white/10 hover:border-[#FFAA55] hover:bg-white/10 rounded-2xl px-6 py-3.5 backdrop-blur-md transition-all duration-500 group shadow-md"
             >
               {item.isSaaS ? (
-                <span className="font-mono text-sm font-semibold text-[#FFAA55] group-hover:scale-105 transition-transform duration-300">
+                <span className="font-mono text-sm font-semibold text-[#FFAA55] group-hover:scale-105 transition-transform duration-500">
                   {item.text}
                 </span>
               ) : (
@@ -60,7 +60,7 @@ export default function MarqueeLogos() {
                       className="object-contain"
                     />
                   </div>
-                  <span className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors duration-300">
+                  <span className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors duration-500">
                     {item.name}
                   </span>
                 </>

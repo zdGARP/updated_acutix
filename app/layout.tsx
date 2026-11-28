@@ -6,6 +6,7 @@ import { MotionConfig } from 'framer-motion';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import CustomCursor from '@/components/CustomCursor';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -46,6 +47,7 @@ export default function RootLayout({
 
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <MotionConfig reducedMotion="user">
+          <CustomCursor />
           <Header />
           <main>{children}</main>
           <Footer />

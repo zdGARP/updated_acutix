@@ -13,6 +13,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import HeroVisual from '@/components/HeroVisual';
+import ScrollReveal from '@/components/ScrollReveal';
 
 interface ContactSectionProps {
   productContext?: string;
@@ -144,7 +145,7 @@ export default function ContactSection({ productContext = '' }: ContactSectionPr
               <div className="mt-8">
                 <a
                   href="#enquiry-form"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
                 >
                   <span>SEND AN ENQUIRY</span>
                   <ArrowRight className="h-4 w-4" />
@@ -229,6 +230,7 @@ export default function ContactSection({ productContext = '' }: ContactSectionPr
                 </p>
             </div>
 
+            <ScrollReveal direction="up">
             <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-[#18295E] bg-[#101D48] p-6 text-left shadow-xl sm:p-8">
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
@@ -309,12 +311,13 @@ export default function ContactSection({ productContext = '' }: ContactSectionPr
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] py-3 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:shadow disabled:opacity-50"
+                  className="w-full rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white py-3 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:shadow disabled:opacity-50"
                 >
                   {submitting ? 'SENDING...' : 'SEND ENQUIRY'}
                 </button>
               </form>
             </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -372,7 +375,7 @@ export default function ContactSection({ productContext = '' }: ContactSectionPr
           </div>
           <a
             href="#enquiry-form"
-            className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+            className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
           >
             SEND AN ENQUIRY
           </a>
