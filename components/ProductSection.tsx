@@ -1,10 +1,12 @@
-﻿'use client';
+'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import HeroVisual from '@/components/HeroVisual';
 import ScrollReveal from '@/components/ScrollReveal';
+import SwipeLabel from '@/components/SwipeLabel';
 
 interface ProductPageCopy {
   heroEyebrow: string;
@@ -900,7 +902,125 @@ function getProductRows(items: ProductItem[]) {
   });
 }
 
+function ProductShowcaseCard({ product, index, total }: { product: ProductItem; index?: number; total?: number }) {
+  return (
+    <article
+      id={product.id}
+      className="relative isolate mx-auto flex w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-lg md:min-h-[26rem] md:flex-row md:items-center"
+    >
+      {/* Left Content Area */}
+      <div className="relative z-10 flex w-full flex-col justify-between p-6 sm:p-10 md:w-[52%]">
+        <div>
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
+                product.status === 'Live'
+                  ? 'bg-emerald-500 text-white shadow-sm'
+                  : 'bg-[#FF7A1A] text-white shadow-sm'
+              }`}
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+              {product.status}
+            </span>
+            {typeof index === 'number' && typeof total === 'number' && (
+              <span className="font-mono text-xs font-bold text-slate-400">
+                {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+              </span>
+            )}
+          </div>
+
+          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            {product.name}
+          </h2>
+
+          <p className="mt-1.5 text-xs font-bold uppercase tracking-wider text-[#FF7A1A]">
+            {product.category}
+          </p>
+
+          <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+            {product.summary}
+          </p>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            {product.highlights.slice(0, 4).map((item) => (
+              <span
+                key={item}
+                className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-700"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-7 pt-2">
+          <Link
+            href={`/products/${product.id}`}
+            className="inline-flex items-center gap-2 rounded-full bg-[#FF7A1A] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500 hover:bg-[#EA6608]"
+          >
+            <SwipeLabel text="Learn More" />
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Right-aligned Complete Product Image (no cropping, no blur) */}
+      <div className="flex w-full items-center justify-center p-4 sm:p-6 md:w-[48%] md:pr-8">
+        <div className="relative aspect-[16/10] w-full max-w-md overflow-hidden rounded-2xl bg-slate-50">
+          <Image
+            src={product.image}
+            alt={product.imageAlt}
+            fill
+            priority={false}
+            className="object-contain"
+            sizes="(max-width: 768px) 100vw, 45vw"
+          />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function HorizontalProductsShowcase() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end'],
+  });
+
+  const endPercent = -((products.length - 1) / products.length) * 100;
+  const x = useTransform(scrollYProgress, [0, 1], ['0%', `${endPercent}%`]);
+
+  return (
+    <div
+      ref={containerRef}
+      id="product-list"
+      style={{ height: `${products.length * 85}vh` }}
+      className="relative bg-slate-50"
+    >
+      <div className="sticky top-0 flex h-screen w-full flex-col justify-center overflow-hidden pt-16">
+        <motion.ul
+          style={{ x, width: `${products.length * 100}vw` }}
+          className="flex list-none p-0 m-0"
+        >
+          {products.map((product, idx) => (
+            <li
+              key={product.id}
+              className="flex w-screen shrink-0 items-center justify-center px-4 sm:px-8"
+            >
+              <ProductShowcaseCard product={product} index={idx} total={products.length} />
+            </li>
+          ))}
+        </motion.ul>
+      </div>
+    </div>
+  );
+}
+
 export default function ProductSection() {
+  const [activeProductId, setActiveProductId] = useState<string>('all');
+  const selectedProduct = products.find((p) => p.id === activeProductId);
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
       {/* Dark Blue Hero Section (#0A1230) */}
@@ -918,15 +1038,20 @@ export default function ProductSection() {
                 Purpose-built digital products for fertility care, healthcare, laboratory operations, fitness, insurance, packaging, and clinics.
               </p>
 
-              {/* Product navigation */}
+              {/* Product filter pills */}
               <div className="mt-8 flex flex-wrap gap-2.5">
                 <button
                   type="button"
                   onClick={() => {
+                    setActiveProductId('all');
                     const el = document.getElementById('product-list');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="rounded-full bg-[#FF7A1A] px-4 py-1.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-black hover:text-white"
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide transition-all duration-500 ${
+                    activeProductId === 'all'
+                      ? 'bg-[#FF7A1A] text-white shadow-sm'
+                      : 'border border-[#18295E] bg-[#101D48] text-slate-300 hover:bg-[#152352] hover:text-white'
+                  }`}
                 >
                   All Products
                 </button>
@@ -935,10 +1060,17 @@ export default function ProductSection() {
                     key={product.id}
                     type="button"
                     onClick={() => {
-                      const el = document.getElementById(product.id);
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      setActiveProductId(product.id);
+                      setTimeout(() => {
+                        const el = document.getElementById('product-list');
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      }, 50);
                     }}
-                    className="rounded-full border border-[#18295E] bg-[#101D48] px-4 py-1.5 text-xs font-semibold tracking-wide text-slate-300 transition-colors hover:bg-[#152352] hover:text-white"
+                    className={`rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide transition-all duration-500 ${
+                      activeProductId === product.id
+                        ? 'bg-[#FF7A1A] text-white shadow-sm'
+                        : 'border border-[#18295E] bg-[#101D48] text-slate-300 hover:bg-[#152352] hover:text-white'
+                    }`}
                   >
                     {product.name}
                   </button>
@@ -950,112 +1082,55 @@ export default function ProductSection() {
         </div>
       </section>
 
-      {/* Main Content Section (Light background) */}
-      <section className="py-16 px-6 bg-slate-50">
-        <div className="container mx-auto max-w-7xl">
-          {/* Product Cards Grid - exactly 2 cards per row */}
-          <div id="product-list" className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-            {products.map((product, idx) => (
-              <ScrollReveal key={product.id} direction={idx % 2 === 0 ? 'right' : 'left'} delay={(idx % 2) * 0.1}>
-              <article
-                id={product.id}
-                className="group relative isolate flex min-h-[18rem] items-stretch overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl"
-              >
-                {/* Right-aligned Product Image Container (Starts at 46% - 50% of the card) */}
-                <div className="absolute inset-y-0 right-0 left-[38%] sm:left-[44%] md:left-[42%] lg:left-[46%] z-0 overflow-hidden pointer-events-none">
-                  <Image
-                    src={product.image}
-                    alt={product.imageAlt}
-                    fill
-                    priority={false}
-                    className="object-cover object-center sm:object-right transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 768px) 65vw, (max-width: 1280px) 30vw, 25vw"
-                  />
-                  {/* Smooth edge blend on the left of the image connecting into the white text background */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-y-0 left-0 w-20 sm:w-28 md:w-32 bg-gradient-to-r from-white via-white/80 to-transparent z-1"
-                  />
-                </div>
-
-                {/* Left Content Area (Pure crisp white background behind text) */}
-                <div className="relative z-10 flex w-full sm:w-[54%] md:w-[56%] lg:w-[52%] flex-col justify-between p-6 sm:p-7 bg-white/95 sm:bg-transparent">
-                  <div>
-                    {/* Status Pill Badge */}
-                    <div className="mb-4">
-                      <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
-                          product.status === 'Live'
-                            ? 'bg-emerald-500 text-white shadow-sm'
-                            : 'bg-[#FF7A1A] text-white shadow-sm'
-                        }`}
-                      >
-                        <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-                        {product.status}
-                      </span>
-                    </div>
-
-                    {/* Product Name */}
-                    <h3 className="text-2xl font-extrabold tracking-tight text-slate-900 transition-colors group-hover:text-[#FF7A1A]">
-                      {product.name}
-                    </h3>
-
-                    {/* Category subtitle */}
-                    <p className="mt-1 text-xs font-bold text-slate-700">
-                      {product.category}
-                    </p>
-
-                    {/* Summary text - revealed on hover */}
-                    <div className="overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:group-hover:max-h-36 md:group-hover:opacity-100">
-                      <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-slate-600">
-                        {product.summary}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Learn More Pill Button - revealed on hover */}
-                  <div className="mt-6 pt-1 overflow-hidden transition-all duration-500 md:mt-0 md:max-h-0 md:opacity-0 md:group-hover:mt-6 md:group-hover:max-h-16 md:group-hover:opacity-100">
-                    <Link
-                      href={`/products/${product.id}`}
-                      className="anim-link inline-flex items-center gap-1.5 rounded-full border border-[#FF7A1A] bg-white px-4 py-1.5 text-xs font-bold text-[#FF7A1A] shadow-sm transition-all duration-500 hover:bg-black hover:text-white hover:border-black"
-                    >
-                      <span>Learn More</span>
-                      <span className="arrow-icon" aria-hidden="true">→</span>
-                    </Link>
-                  </div>
-                </div>
-              </article>
+      {/* Main Content Section (Horizontal scroll for All Products, or single selected product) */}
+      {activeProductId === 'all' ? (
+        <HorizontalProductsShowcase />
+      ) : (
+        <section id="product-list" className="py-16 px-6 bg-slate-50">
+          <div className="container mx-auto max-w-6xl">
+            {selectedProduct && (
+              <ScrollReveal direction="up">
+                <ProductShowcaseCard product={selectedProduct} />
               </ScrollReveal>
-            ))}
+            )}
           </div>
+        </section>
+      )}
 
+      {/* Security & Discuss a Project Section */}
+      <section className="py-16 px-6 bg-slate-50 border-t border-slate-200">
+        <div className="container mx-auto max-w-6xl">
           {/* Security, Privacy & Deployment Dark Blue Box (#0A1230) */}
-          <div className="mt-12 rounded-xl bg-[#0A1230] border border-[#18295E] p-6 md:p-8 text-slate-300 shadow-md">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-2">
-              SECURITY, PRIVACY &amp; DEPLOYMENT
-            </p>
-            <p className="text-sm leading-relaxed text-slate-300 max-w-4xl">
-              Discuss data handling, access management, backups, integrations, onboarding, and support requirements with our team. Specific arrangements can be customized based on institutional requirements.
-            </p>
-          </div>
-
-          {/* Not sure which product fits your workflow? */}
-          <div className="mt-12 rounded-xl border border-slate-200 bg-white p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div>
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
-                Not sure which product fits your workflow?
-              </h3>
-              <p className="mt-1 text-sm text-slate-600">
-                Talk to our solution architects to design or customize a solution tailored to your operational model.
+          <ScrollReveal direction="up">
+            <div className="rounded-xl bg-[#0A1230] border border-[#18295E] p-6 md:p-8 text-slate-300 shadow-md">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-2">
+                SECURITY, PRIVACY &amp; DEPLOYMENT
+              </p>
+              <p className="text-sm leading-relaxed text-slate-300 max-w-4xl">
+                Discuss data handling, access management, backups, integrations, onboarding, and support requirements with our team. Specific arrangements can be customized based on institutional requirements.
               </p>
             </div>
-            <Link
-              href="/contact#enquiry-form"
-              className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500 hover:scale-[1.02]"
-            >
-              DISCUSS A PROJECT
-            </Link>
-          </div>
+          </ScrollReveal>
+
+          {/* Not sure which product fits your workflow? */}
+          <ScrollReveal direction="up" delay={0.1}>
+            <div className="mt-10 rounded-xl border border-slate-200 bg-white p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
+              <div>
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
+                  Not sure which product fits your workflow?
+                </h3>
+                <p className="mt-1 text-sm text-slate-600">
+                  Talk to our solution architects to design or customize a solution tailored to your operational model.
+                </p>
+              </div>
+              <Link
+                href="/contact#enquiry-form"
+                className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500 hover:scale-[1.02]"
+              >
+                <SwipeLabel text="DISCUSS A PROJECT" />
+              </Link>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -1157,7 +1232,7 @@ export function ProductDetail({ productId }: { productId: string }) {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href={`/contact?product=${encodeURIComponent(product.name)}&request=${encodeURIComponent(product.request)}`}
-                className="rounded-lg bg-[#FF7A1A] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-black hover:text-white"
+                className="rounded-lg bg-[#FF7A1A] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-[#FF7A1A]"
               >
                 {product.action}
               </Link>
@@ -1200,7 +1275,7 @@ export function ProductDetail({ productId }: { productId: string }) {
             <div className="flex shrink-0 flex-wrap gap-3">
               <Link
                 href={`/contact?product=${encodeURIComponent(product.name)}&request=${encodeURIComponent(product.request)}`}
-                className="rounded-lg bg-[#FF7A1A] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-black hover:text-white"
+                className="rounded-lg bg-[#FF7A1A] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#FF7A1A]"
               >
                 {product.action}
               </Link>
@@ -1230,9 +1305,9 @@ export function ProductDetail({ productId }: { productId: string }) {
           </div>
           <Link
             href={`/contact?product=${encodeURIComponent(product.name)}&request=${encodeURIComponent('Requirements discussion')}`}
-            className="shrink-0 rounded-lg bg-[#FF7A1A] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-black hover:text-white"
+            className="shrink-0 rounded-lg bg-[#FF7A1A] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#FF7A1A]"
           >
-            LET&apos;S DISCUSS YOUR REQUIREMENTS â†’
+            <SwipeLabel text="LET'S DISCUSS YOUR REQUIREMENTS →" />
           </Link>
         </div>
       </section>
@@ -1282,7 +1357,7 @@ function ExpandedProductDetail({ product }: { product: ProductItem }) {
             </div>
             <Link
               href={navigationCtaHref}
-              className="shrink-0 rounded-lg bg-[#FF7A1A] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-black hover:text-white sm:text-sm"
+              className="shrink-0 rounded-lg bg-[#FF7A1A] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#FF7A1A] sm:text-sm"
             >
               {content.navigationCtaLabel ?? 'Book a Demo'}
             </Link>
@@ -1320,7 +1395,7 @@ function ExpandedProductDetail({ product }: { product: ProductItem }) {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href={heroPrimaryHref}
-                className="rounded-lg bg-[#FF7A1A] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-black hover:text-white"
+                className="rounded-lg bg-[#FF7A1A] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#FF7A1A]"
               >
                 {content.heroPrimaryLabel ?? 'Book a Demo'}
               </Link>
@@ -1386,7 +1461,7 @@ function ExpandedProductDetail({ product }: { product: ProductItem }) {
             {content.aboutCta && (
               <Link
                 href={aboutCtaHref}
-                className="mt-7 inline-flex rounded-lg bg-[#FF7A1A] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-black hover:text-white"
+                className="mt-7 inline-flex rounded-lg bg-[#FF7A1A] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#FF7A1A]"
               >
                 {content.aboutCta}
               </Link>
@@ -1592,7 +1667,7 @@ function ExpandedProductDetail({ product }: { product: ProductItem }) {
           </div>
           <Link
             href={bannerCtaHref}
-            className="shrink-0 rounded-lg bg-[#FF7A1A] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-black hover:text-white"
+            className="shrink-0 rounded-lg bg-[#FF7A1A] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#FF7A1A]"
           >
             {content.bannerCta}
           </Link>

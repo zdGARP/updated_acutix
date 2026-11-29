@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import HeroVisual from '@/components/HeroVisual';
 import ScrollReveal from '@/components/ScrollReveal';
+import SwipeLabel from '@/components/SwipeLabel';
 
 const institutions = [
   {
@@ -241,9 +242,9 @@ export default function CollaborationsSection() {
                     const el = document.getElementById('mou-form');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
                 >
-                  <span>INITIATE AN ALLIANCE</span>
+                  <SwipeLabel text="INITIATE AN ALLIANCE" />
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 <button
@@ -252,9 +253,9 @@ export default function CollaborationsSection() {
                     const el = document.getElementById('co-established-labs');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center rounded-lg border border-[#18295E] bg-[#101D48]/50 hover:bg-white hover:text-black px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all duration-500"
+                  className="inline-flex items-center rounded-lg border border-[#18295E] bg-[#101D48]/50 hover:bg-[#152352] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all duration-500"
                 >
-                  EXPLORE CASE STUDIES
+                  <SwipeLabel text="EXPLORE CASE STUDIES" />
                 </button>
               </div>
             </div>
@@ -273,7 +274,7 @@ export default function CollaborationsSection() {
             Our Shared Academic Impact
           </h2>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-left">
+          <ScrollReveal direction="up"><div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-left">
             <div>
               <p className="text-3xl sm:text-4xl font-extrabold text-slate-900">1,500+</p>
               <p className="mt-1 text-xs text-slate-600 font-medium">Students Trained</p>
@@ -290,7 +291,7 @@ export default function CollaborationsSection() {
               <p className="text-3xl sm:text-4xl font-extrabold text-slate-900">94%</p>
               <p className="mt-1 text-xs text-slate-600 font-medium">Placement Success Rate</p>
             </div>
-          </div>
+          </div></ScrollReveal>
         </div>
       </section>
 
@@ -374,7 +375,7 @@ export default function CollaborationsSection() {
                     onClick={() => setSelectedInst(inst)}
                     className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#18295E] bg-[#152352] hover:bg-[#1E2E62] py-2.5 px-4 text-xs font-bold uppercase tracking-wider text-white transition-colors"
                   >
-                    <span>VIEW LAB DETAILS &amp; MOU</span>
+                    <SwipeLabel text="VIEW LAB DETAILS & MOU" />
                     <ExternalLink className="h-3.5 w-3.5 text-[#FF7A1A]" />
                   </button>
                 </div>
@@ -422,7 +423,7 @@ export default function CollaborationsSection() {
       <section className="bg-[#0A1230] py-20 px-6 text-white border-y border-[#152352]">
         <div className="container mx-auto max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-5 lg:sticky lg:top-28 text-left">
+            <div className="lg:col-span-5 lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col lg:justify-center pt-12 lg:pt-0 text-left">
               <ScrollReveal direction="right">
                 <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-3">
                   ALLIANCE ROADMAP
@@ -449,7 +450,7 @@ export default function CollaborationsSection() {
               </ScrollReveal>
             </div>
 
-            <div className="lg:col-span-7 space-y-4">
+            <div className="lg:col-span-7 py-10 lg:py-24 space-y-6">
               {engagementSteps.map((step, idx) => {
                 const StepIcon = step.icon;
                 return (
@@ -494,26 +495,17 @@ export default function CollaborationsSection() {
               </p>
 
               <div className="mt-8 space-y-4">
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="h-5 w-5 text-emerald-600 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-xs font-bold uppercase text-slate-800">MoU Backed &amp; Formalized</h4>
-                    <p className="text-xs text-slate-500">Official bilateral institutional agreement with clear guidelines.</p>
-                  </div>
+                <div className="border-l-2 border-[#FF7A1A] pl-4">
+                  <h4 className="text-xs font-bold uppercase text-slate-800">MoU Backed &amp; Formalized</h4>
+                  <p className="text-xs text-slate-500 mt-0.5">Official bilateral institutional agreement with clear guidelines.</p>
                 </div>
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="h-5 w-5 text-emerald-600 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-xs font-bold uppercase text-slate-800">Commercial SaaS Sprints</h4>
-                    <p className="text-xs text-slate-500">Students work directly with lead software engineers on live codebases.</p>
-                  </div>
+                <div className="border-l-2 border-[#FF7A1A] pl-4">
+                  <h4 className="text-xs font-bold uppercase text-slate-800">Commercial SaaS Sprints</h4>
+                  <p className="text-xs text-slate-500 mt-0.5">Students work directly with lead software engineers on live codebases.</p>
                 </div>
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="h-5 w-5 text-emerald-600 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-xs font-bold uppercase text-slate-800">Direct Placement Pathways</h4>
-                    <p className="text-xs text-slate-500">Top performers are fast-tracked into software development positions.</p>
-                  </div>
+                <div className="border-l-2 border-[#FF7A1A] pl-4">
+                  <h4 className="text-xs font-bold uppercase text-slate-800">Direct Placement Pathways</h4>
+                  <p className="text-xs text-slate-500 mt-0.5">Top performers are fast-tracked into software development positions.</p>
                 </div>
               </div>
             </ScrollReveal>
@@ -647,7 +639,7 @@ export default function CollaborationsSection() {
                 <button
                   type="submit"
                   disabled={submittingMou}
-                  className="w-full rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white py-3 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:shadow disabled:opacity-50"
+                  className="w-full rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] py-3 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:shadow disabled:opacity-50"
                 >
                   {submittingMou ? 'SUBMITTING...' : 'SUBMIT MOU REQUEST'}
                 </button>
@@ -664,66 +656,83 @@ export default function CollaborationsSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
             onClick={() => setSelectedInst(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A1230]/80 p-4 backdrop-blur-md"
           >
             <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
+              initial={{ y: 28, scale: 0.95, opacity: 0 }}
+              animate={{ y: 0, scale: 1, opacity: 1 }}
+              exit={{ y: 16, scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-2xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-200"
+              className="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200"
             >
-              <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 bg-slate-50">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-white p-1 border border-slate-200 flex items-center justify-center flex-shrink-0 shadow-xs">
-                    <Image src={selectedInst.logo} alt={selectedInst.shortName} width={36} height={36} className="object-contain max-h-full" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-900 text-base">{selectedInst.name}</h3>
-                    <p className="text-[11px] text-[#FF7A1A] font-semibold">{selectedInst.category} â€¢ {selectedInst.location}</p>
-                  </div>
-                </div>
+              {/* Dark Navy Header */}
+              <div className="relative bg-[#0A1230] px-6 py-6 sm:px-8 text-white">
                 <button
                   onClick={() => setSelectedInst(null)}
-                  className="rounded-full p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors"
+                  aria-label="Close institutional details"
+                  className="absolute top-5 right-5 rounded-full bg-white/10 p-2 text-slate-200 transition-all duration-300 hover:bg-white hover:text-[#0A1230]"
                 >
                   <X className="h-5 w-5" />
                 </button>
+                <div className="flex items-center gap-4 pr-10">
+                  <div className="w-14 h-14 rounded-2xl bg-white p-2 flex items-center justify-center flex-shrink-0 shadow-md">
+                    <Image src={selectedInst.logo} alt={selectedInst.shortName} width={48} height={48} className="object-contain max-h-full" />
+                  </div>
+                  <div className="text-left">
+                    <span className="inline-block rounded-full bg-[#FF7A1A]/20 border border-[#FF7A1A]/40 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FF7A1A]">
+                      {selectedInst.category}
+                    </span>
+                    <h3 className="mt-1.5 font-extrabold text-white text-lg sm:text-xl leading-snug">{selectedInst.name}</h3>
+                    <p className="text-xs text-slate-300 mt-0.5">{selectedInst.location}</p>
+                  </div>
+                </div>
               </div>
 
-              <div className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
-                <p className="text-xs text-slate-600 leading-relaxed">
+              <div className="p-6 sm:p-8 space-y-6 max-h-[62vh] overflow-y-auto text-left">
+                <p className="text-sm text-slate-600 leading-relaxed">
                   {selectedInst.desc}
                 </p>
 
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 mb-2">Key Alliances &amp; Achievements</h4>
-                  <ul className="space-y-1.5">
-                    {selectedInst.achievements.map((ach, i) => (
-                      <li key={i} className="flex items-center gap-2 text-xs text-slate-700">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 flex-shrink-0" />
-                        <span>{ach}</span>
-                      </li>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2.5">Focus Tracks</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedInst.focusAreas.map((fa, i) => (
+                      <span key={i} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">
+                        {fa}
+                      </span>
                     ))}
-                  </ul>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2.5">Key Alliances &amp; Achievements</h4>
+                  <div className="space-y-2.5">
+                    {selectedInst.achievements.map((ach, i) => (
+                      <div key={i} className="border-l-2 border-[#FF7A1A] bg-slate-50 rounded-r-lg px-3.5 py-2 text-xs font-medium text-slate-700">
+                        {ach}
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 {/* Gallery Images */}
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 mb-2">Alliance Moments</h4>
-                  <div className="grid grid-cols-3 gap-2">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2.5">Alliance Moments</h4>
+                  <div className="grid grid-cols-3 gap-3">
                     {selectedInst.gallery.map((img, i) => (
-                      <div key={i} className="relative aspect-[4/3] rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
-                        <Image src={img} alt="Collaboration event" fill className="object-cover" />
+                      <div key={i} className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                        <Image src={img} alt="Collaboration event" fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
 
-              <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs text-slate-500 font-medium">Interested in a similar partnership?</span>
+              <div className="px-6 sm:px-8 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span className="text-xs text-slate-500 font-medium">Interested in establishing a similar partnership?</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -731,9 +740,10 @@ export default function CollaborationsSection() {
                     const el = document.getElementById('mou-form');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-all duration-500"
                 >
-                  INITIATE MOU
+                  <SwipeLabel text="INITIATE MOU" />
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </motion.div>

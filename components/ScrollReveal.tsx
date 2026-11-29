@@ -30,8 +30,8 @@ export default function ScrollReveal({
   direction = 'up',
   delay = 0,
   className,
-  once = true,
-  amount = 0.15,
+  once = false,
+  amount = 0.12,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once, amount });

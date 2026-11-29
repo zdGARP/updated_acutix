@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import HeroVisual from '@/components/HeroVisual';
 import ScrollReveal from '@/components/ScrollReveal';
+import SwipeLabel from '@/components/SwipeLabel';
 
 interface ContactSectionProps {
   productContext?: string;
@@ -145,9 +146,9 @@ export default function ContactSection({ productContext = '' }: ContactSectionPr
               <div className="mt-8">
                 <a
                   href="#enquiry-form"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
                 >
-                  <span>SEND AN ENQUIRY</span>
+                  <SwipeLabel text="SEND AN ENQUIRY" />
                   <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
@@ -161,45 +162,55 @@ export default function ContactSection({ productContext = '' }: ContactSectionPr
       <section className="py-14 px-6 bg-slate-50 border-b border-slate-200">
         <div className="container mx-auto max-w-6xl text-left">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
-            <div>
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A]">
-                GET IN TOUCH
+            <ScrollReveal direction="right">
+              <div>
+                <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A]">
+                  GET IN TOUCH
+                </p>
+                <h2 className="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+                  Let&apos;s talk about what you need.
+                </h2>
+              </div>
+            </ScrollReveal>
+            <ScrollReveal direction="left" delay={0.1}>
+              <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                Have a project, product question, or collaboration in mind? Reach us directly and we&apos;ll connect you with the right team.
               </p>
-              <h2 className="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-                Let&apos;s talk about what you need.
-              </h2>
-            </div>
-            <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              Have a project, product question, or collaboration in mind? Reach us directly and we&apos;ll connect you with the right team.
-            </p>
+            </ScrollReveal>
           </div>
 
           <div className="mt-12 grid grid-cols-1 border-t border-slate-200 sm:grid-cols-3">
-            <div className="flex items-start gap-4 border-b border-slate-200 py-6 sm:pr-6 sm:py-8 sm:border-b-0">
-              <Mail className="mt-0.5 h-6 w-6 flex-shrink-0 text-[#FF7A1A]" aria-hidden="true" />
-              <div>
-                <h3 className="mb-1 text-base font-bold text-slate-900">Email</h3>
-                <a href="mailto:contact@acutixsoft.com" className="text-sm text-slate-600 transition-colors hover:text-[#FF7A1A]">
-                  contact@acutixsoft.com
-                </a>
+            <ScrollReveal direction="right">
+              <div className="flex items-start gap-4 border-b border-slate-200 py-6 sm:pr-6 sm:py-8 sm:border-b-0">
+                <Mail className="mt-0.5 h-6 w-6 flex-shrink-0 text-[#FF7A1A]" aria-hidden="true" />
+                <div>
+                  <h3 className="mb-1 text-base font-bold text-slate-900">Email</h3>
+                  <a href="mailto:contact@acutixsoft.com" className="text-sm text-slate-600 transition-colors duration-500 hover:text-[#FF7A1A]">
+                    contact@acutixsoft.com
+                  </a>
+                </div>
               </div>
-            </div>
-            <div className="flex items-start gap-4 border-b border-slate-200 py-6 sm:border-b-0 sm:border-l sm:px-6 sm:py-8">
-              <Phone className="mt-0.5 h-6 w-6 flex-shrink-0 text-[#FF7A1A]" aria-hidden="true" />
-              <div>
-                <h3 className="mb-1 text-base font-bold text-slate-900">Phone</h3>
-                <a href="tel:+916369936706" className="text-sm text-slate-600 transition-colors hover:text-[#FF7A1A]">
-                  +91 6369936706
-                </a>
+            </ScrollReveal>
+            <ScrollReveal direction="up" delay={0.08}>
+              <div className="flex items-start gap-4 border-b border-slate-200 py-6 sm:border-b-0 sm:border-l sm:px-6 sm:py-8">
+                <Phone className="mt-0.5 h-6 w-6 flex-shrink-0 text-[#FF7A1A]" aria-hidden="true" />
+                <div>
+                  <h3 className="mb-1 text-base font-bold text-slate-900">Phone</h3>
+                  <a href="tel:+916369936706" className="text-sm text-slate-600 transition-colors duration-500 hover:text-[#FF7A1A]">
+                    +91 6369936706
+                  </a>
+                </div>
               </div>
-            </div>
-            <div className="flex items-start gap-4 py-6 sm:border-l sm:px-6 sm:py-8">
-              <MapPin className="mt-0.5 h-6 w-6 flex-shrink-0 text-[#FF7A1A]" aria-hidden="true" />
-              <div>
-                <h3 className="mb-1 text-base font-bold text-slate-900">Office</h3>
-                <p className="text-sm leading-relaxed text-slate-600">Chennai, Tamil Nadu, India</p>
+            </ScrollReveal>
+            <ScrollReveal direction="left" delay={0.12}>
+              <div className="flex items-start gap-4 py-6 sm:border-l sm:px-6 sm:py-8">
+                <MapPin className="mt-0.5 h-6 w-6 flex-shrink-0 text-[#FF7A1A]" aria-hidden="true" />
+                <div>
+                  <h3 className="mb-1 text-base font-bold text-slate-900">Office</h3>
+                  <p className="text-sm leading-relaxed text-slate-600">Chennai, Tamil Nadu, India</p>
+                </div>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -311,7 +322,7 @@ export default function ContactSection({ productContext = '' }: ContactSectionPr
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white py-3 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:shadow disabled:opacity-50"
+                  className="w-full rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] py-3 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:shadow disabled:opacity-50"
                 >
                   {submitting ? 'SENDING...' : 'SEND ENQUIRY'}
                 </button>
@@ -375,7 +386,7 @@ export default function ContactSection({ productContext = '' }: ContactSectionPr
           </div>
           <a
             href="#enquiry-form"
-            className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+            className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
           >
             SEND AN ENQUIRY
           </a>

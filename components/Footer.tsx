@@ -68,7 +68,7 @@ const Footer = () => {
                 <li key={index}>
                   <Link
                     href={item.href}
-                    className="site-nav-link inline-block text-xs sm:text-sm text-slate-400"
+                    className="inline-block text-xs sm:text-sm text-slate-400 transition-colors duration-500 hover:text-[#FF7A1A]"
                   >
                     {item.text}
                   </Link>

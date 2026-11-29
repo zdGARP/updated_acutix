@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Minus, Plus } from 'lucide-react';
+import ScrollReveal from '@/components/ScrollReveal';
 
 export interface FAQItem {
   question: string;
@@ -28,7 +29,7 @@ export default function FAQAccordion({
   return (
     <section className="border-b border-slate-200 bg-white px-6 py-16">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-9">
+        <ScrollReveal direction="up"><div className="mb-9">
           {eyebrow && (
             <p className="mb-1 text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A]">
               {eyebrow}
@@ -42,7 +43,7 @@ export default function FAQAccordion({
               {description}
             </p>
           )}
-        </div>
+        </div></ScrollReveal>
 
         <div className="space-y-3">
           {items.map((item, index) => {
@@ -50,8 +51,7 @@ export default function FAQAccordion({
             const answerId = `${id}-answer-${index}`;
 
             return (
-              <div
-                key={item.question}
+              <ScrollReveal key={item.question} direction="up" delay={index * 0.05}><div
                 onPointerEnter={(event) => {
                   if (event.pointerType !== 'touch') {
                     setOpenIndex(index);
@@ -106,7 +106,7 @@ export default function FAQAccordion({
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </div>
+              </div></ScrollReveal>
             );
           })}
         </div>

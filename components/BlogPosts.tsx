@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, X } from 'lucide-react';
 import HeroVisual from '@/components/HeroVisual';
 import ScrollReveal from '@/components/ScrollReveal';
+import SwipeLabel from '@/components/SwipeLabel';
 
 interface BlogPost {
   id: string;
@@ -146,9 +147,9 @@ export default function BlogPosts() {
               <div className="mt-8">
                 <a
                   href="#articles-grid"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
                 >
-                  <span>READ LATEST ARTICLES</span>
+                  <SwipeLabel text="READ LATEST ARTICLES" />
                   <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
@@ -206,9 +207,9 @@ export default function BlogPosts() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
                 onClick={() => setSelectedPost(currentFeaturedPost)}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-all"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-all"
               >
-                <span>READ ARTICLE</span>
+                <SwipeLabel text="READ ARTICLE" />
                 <ArrowRight className="h-4 w-4" />
               </button>
               <a
@@ -239,47 +240,48 @@ export default function BlogPosts() {
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
             {filteredPosts.map((post, idx) => (
               <ScrollReveal key={post.id} direction={idx % 2 === 0 ? 'right' : 'left'} delay={(idx % 3) * 0.08}>
-                <div
-                  className="bg-[#101D48] rounded-xl border border-[#18295E] overflow-hidden flex flex-col justify-between hover:border-[#FF7A1A]/50 transition-all duration-500 group"
-                >
-                  <div>
-                    {/* Blog Thumbnail Image */}
-                    <div className="relative aspect-[16/10] w-full bg-[#0A1230] overflow-hidden">
-                      <Image
-                        src={post.image}
-                        alt={post.title}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      />
-                    </div>
-
-                    <div className="p-6">
-                      <div className="flex items-center justify-between mb-3 text-[10px]">
-                        <span className="rounded bg-[#152352] px-2 py-0.5 text-slate-300 font-semibold border border-[#18295E]">
-                          {post.category}
-                        </span>
-                        <span className="text-slate-400">{post.date}</span>
-                      </div>
-
-                      <h3 className="text-base font-bold text-white group-hover:text-[#FF7A1A] transition-colors duration-500 leading-snug">
-                        {post.title}
-                      </h3>
-                      <div className="overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:group-hover:max-h-36 md:group-hover:opacity-100">
-                        <p className="mt-2.5 text-xs text-slate-400 leading-relaxed line-clamp-3">
-                          {post.summary}
-                        </p>
-                      </div>
+                <div className="bg-[#101D48] rounded-xl border border-[#18295E] overflow-hidden flex flex-col justify-between hover:border-[#FF7A1A]/50 transition-all duration-500 group">
+                  <div className="relative aspect-[16/10] w-full bg-[#0A1230] overflow-hidden">
+                    <Image
+                      src={post.image}
+                      alt={post.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
+                    {/* Hover Overlay over blurred blog image */}
+                    <div className="absolute inset-0 z-10 flex flex-col justify-between bg-[#0A1230]/80 p-5 text-white opacity-0 backdrop-blur-xs transition-all duration-500 group-hover:opacity-100">
+                      <p className="text-xs leading-relaxed text-slate-200 translate-y-2 transition-transform duration-500 group-hover:translate-y-0 line-clamp-4">
+                        {post.summary}
+                      </p>
+                      <button
+                        onClick={() => setSelectedPost(post)}
+                        className="anim-link inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF7A1A] self-start"
+                      >
+                        <SwipeLabel text="READ ARTICLE" />
+                        <ArrowRight className="arrow-icon h-3.5 w-3.5" />
+                      </button>
                     </div>
                   </div>
 
-                  <div className="px-6 pb-6 pt-0 overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:pb-0 md:group-hover:max-h-20 md:group-hover:opacity-100 md:group-hover:pb-6">
-                    <div className="pt-4 border-t border-[#18295E]">
+                  <div className="p-5">
+                    <div className="flex items-center justify-between mb-2.5 text-[10px]">
+                      <span className="rounded bg-[#152352] px-2 py-0.5 text-slate-300 font-semibold border border-[#18295E]">
+                        {post.category}
+                      </span>
+                      <span className="text-slate-400">{post.date}</span>
+                    </div>
+
+                    <h3 className="text-base font-bold text-white group-hover:text-[#FF7A1A] transition-colors duration-500 leading-snug">
+                      {post.title}
+                    </h3>
+
+                    <div className="mt-4 pt-3 border-t border-[#18295E] md:hidden">
                       <button
                         onClick={() => setSelectedPost(post)}
                         className="anim-link inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF7A1A]"
                       >
-                        <span>READ ARTICLE</span>
+                        <SwipeLabel text="READ ARTICLE" />
                         <ArrowRight className="arrow-icon h-3 w-3" />
                       </button>
                     </div>
@@ -305,9 +307,9 @@ export default function BlogPosts() {
           </div>
           <Link
             href="/contact"
-            className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+            className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
           >
-            CONNECT OUR TEAM &rarr;
+            <SwipeLabel text="CONNECT OUR TEAM →" />
           </Link>
         </div>
         </ScrollReveal>
@@ -367,7 +369,7 @@ export default function BlogPosts() {
                 <span className="text-xs text-slate-500 font-medium">Have questions on this topic?</span>
                 <Link
                   href="/contact"
-                  className="rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white"
+                  className="rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white"
                 >
                   DISCUSS WITH US
                 </Link>

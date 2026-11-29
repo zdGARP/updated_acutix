@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowRight } from 'lucide-react';
+import SwipeLabel from '@/components/SwipeLabel';
 
 const mainNavItems = [
   { name: 'Home', href: '/' },
@@ -77,10 +78,10 @@ const Header = () => {
         {/* CTA Button */}
         <div className="hidden lg:flex items-center">
           <Link
-            href="/contact#enquiry-form"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#FF7A1A] px-5 py-2.5 text-sm font-semibold tracking-wide text-white shadow-sm transition-all duration-500 hover:bg-black hover:text-white hover:scale-[1.02]"
+            href="/contact"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#FF7A1A] px-5 py-2.5 text-sm font-semibold tracking-wide text-white shadow-sm transition-all duration-500 hover:bg-[#FF7A1A] hover:scale-[1.02]"
           >
-            <span>Book free demo</span>
+            <SwipeLabel text="Book free demo" />
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -123,11 +124,11 @@ const Header = () => {
             ))}
             <div className="pt-2 border-t border-[#152352] flex flex-col gap-2">
               <Link
-                href="/contact#enquiry-form"
-                className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-[#FF7A1A] px-4 py-3 text-sm font-bold tracking-wider text-white hover:bg-black hover:text-white transition-all duration-500"
+                href="/contact"
+                className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-[#FF7A1A] px-4 py-3 text-sm font-bold tracking-wider text-white hover:bg-[#FF7A1A] transition-all duration-500"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                <span>Book free demo</span>
+                <SwipeLabel text="Book free demo" />
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

@@ -17,6 +17,7 @@ import {
 import HorizontalMarquee from '@/components/HorizontalMarquee';
 import HeroVisual from '@/components/HeroVisual';
 import ScrollReveal from '@/components/ScrollReveal';
+import SwipeLabel from '@/components/SwipeLabel';
 
 const capabilities = [
   {
@@ -114,22 +115,22 @@ export default function AboutSection() {
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
                   href="#who-we-are"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500 hover:scale-[1.02]"
                 >
-                  <span>WHO WE ARE</span>
+                  <SwipeLabel text="WHO WE ARE" />
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
                   href="#what-we-do"
-                  className="inline-flex items-center rounded-lg border border-[#18295E] bg-[#101D48]/50 hover:bg-[#101D48] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors"
+                  className="inline-flex items-center rounded-lg border border-[#18295E] bg-[#101D48]/50 hover:bg-[#152352] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all duration-500 hover:scale-[1.02]"
                 >
-                  WHAT WE DO
+                  <SwipeLabel text="WHAT WE DO" />
                 </a>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center rounded-lg border border-[#18295E] bg-[#101D48]/50 hover:bg-[#101D48] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors"
+                  className="inline-flex items-center rounded-lg border border-[#18295E] bg-[#101D48]/50 hover:bg-[#152352] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all duration-500 hover:scale-[1.02]"
                 >
-                  GET IN TOUCH
+                  <SwipeLabel text="GET IN TOUCH" />
                 </Link>
               </div>
             </div>
@@ -142,36 +143,40 @@ export default function AboutSection() {
       <section id="who-we-are" className="py-16 px-6 bg-slate-50 border-b border-slate-200">
         <div className="container mx-auto max-w-6xl text-left">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
-            <div>
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A]">
-                VISION &amp; MISSION
+            <ScrollReveal direction="right">
+              <div>
+                <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A]">
+                  VISION &amp; MISSION
+                </p>
+                <h2 className="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+                  Building useful software. Supporting practical learning.
+                </h2>
+              </div>
+            </ScrollReveal>
+            <ScrollReveal direction="left" delay={0.1}>
+              <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                Acutix Soft LLP brings software development and practical learning together to address real business needs and help emerging developers grow through real-world work.
               </p>
-              <h2 className="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-                Building useful software. Supporting practical learning.
-              </h2>
-            </div>
-            <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              Acutix Soft LLP brings software development and practical learning together to address real business needs and help emerging developers grow through real-world work.
-            </p>
+            </ScrollReveal>
           </div>
 
           <div className="mt-12 grid grid-cols-1 border-t border-slate-200 sm:grid-cols-2">
-            <div className="py-6 sm:pr-8 sm:py-8">
+            <ScrollReveal direction="right" className="py-6 sm:pr-8 sm:py-8">
               <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-[#FF7A1A]">
                 OUR VISION
               </h3>
               <p className="max-w-xl text-sm leading-relaxed text-slate-700 sm:text-base">
                 To build reliable software and foster an environment where practical learning and technology development support each other through real-world projects.
               </p>
-            </div>
-            <div className="border-t border-slate-200 py-6 sm:border-l sm:border-t-0 sm:pl-8 sm:py-8">
+            </ScrollReveal>
+            <ScrollReveal direction="left" delay={0.1} className="border-t border-slate-200 py-6 sm:border-l sm:border-t-0 sm:pl-8 sm:py-8">
               <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-[#FF7A1A]">
                 OUR MISSION
               </h3>
               <p className="max-w-xl text-sm leading-relaxed text-slate-700 sm:text-base">
                 To create useful digital software solutions that help businesses operate more effectively and support learning opportunities for emerging developers.
               </p>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -248,16 +253,16 @@ export default function AboutSection() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500"
             >
-              <span>EXPLORE OUR PRODUCTS</span>
+              <SwipeLabel text="EXPLORE OUR PRODUCTS" />
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/services"
-              className="inline-flex items-center rounded-lg border border-slate-300 bg-white hover:bg-black hover:text-white hover:border-black px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 transition-all duration-500"
+              className="inline-flex items-center rounded-lg border border-slate-300 bg-white hover:bg-[#FF7A1A] hover:text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 transition-all duration-500"
             >
-              VIEW OUR SERVICES
+              <SwipeLabel text="VIEW OUR SERVICES" />
             </Link>
           </div>
         </div>
@@ -284,8 +289,7 @@ export default function AboutSection() {
             {values.map((val, idx) => {
               const Icon = val.icon;
               return (
-                <div
-                  key={val.title}
+                <ScrollReveal key={val.title} direction="up" delay={idx * 0.08}><div
                   className={`flex gap-4 border-b border-white/15 py-6 sm:px-6 sm:py-8 lg:border-b-0 lg:border-l ${idx % 2 === 0 ? 'sm:border-r sm:border-r-white/15 lg:border-r-0' : 'sm:border-r-0'} ${idx === 0 ? 'sm:pl-0 lg:border-l-0' : ''} ${idx >= 2 ? 'sm:border-t' : ''} ${idx === 2 ? 'lg:border-t-0' : ''}`}
                 >
                   <Icon className="mt-0.5 h-7 w-7 flex-shrink-0 text-[#FF7A1A]" aria-hidden="true" />
@@ -293,7 +297,7 @@ export default function AboutSection() {
                     <h3 className="mb-2 text-base font-bold text-white">{val.title}</h3>
                     <p className="text-sm leading-relaxed text-slate-300">{val.description}</p>
                   </div>
-                </div>
+                </div></ScrollReveal>
               );
             })}
           </div>
@@ -318,9 +322,9 @@ export default function AboutSection() {
               <div className="mt-6">
                 <Link
                   href="/collaborations"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
                 >
-                  <span>EXPLORE COLLABORATION</span>
+                  <SwipeLabel text="EXPLORE COLLABORATION" />
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -395,9 +399,9 @@ export default function AboutSection() {
           </div>
           <Link
             href="/contact"
-            className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+            className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
           >
-            GET IN TOUCH &rarr;
+            <SwipeLabel text="GET IN TOUCH →" />
           </Link>
         </div>
         </ScrollReveal>

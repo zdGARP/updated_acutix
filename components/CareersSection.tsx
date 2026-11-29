@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React from 'react';
 import Link from 'next/link';
@@ -21,6 +21,7 @@ import {
 import HorizontalMarquee from '@/components/HorizontalMarquee';
 import HeroVisual from '@/components/HeroVisual';
 import ScrollReveal from '@/components/ScrollReveal';
+import SwipeLabel from '@/components/SwipeLabel';
 
 const whyAcutixPoints = [
   {
@@ -177,16 +178,16 @@ export default function CareersSection() {
                     const el = document.getElementById('opportunities');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
                 >
-                  <span>EXPLORE OPPORTUNITIES</span>
+                  <SwipeLabel text="EXPLORE OPPORTUNITIES" />
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 <Link
                   href="/contact#enquiry-form"
-                  className="inline-flex items-center rounded-lg border border-[#18295E] bg-[#101D48]/50 hover:bg-white hover:text-black px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all duration-500"
+                  className="inline-flex items-center rounded-lg border border-[#18295E] bg-[#101D48]/50 hover:bg-[#152352] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500 hover:scale-[1.02]"
                 >
-                  CONTACT US
+                  <SwipeLabel text="CONTACT US" />
                 </Link>
               </div>
             </div>
@@ -236,8 +237,7 @@ export default function CareersSection() {
             {whyAcutixPoints.map((point, idx) => {
               const PointIcon = point.icon;
               return (
-                <div
-                  key={idx}
+                <ScrollReveal key={idx} direction="up" delay={idx * 0.08}><div
                   className={`flex flex-col items-start lg:px-6 text-left ${idx === 0 ? 'lg:pl-0' : ''} ${idx === whyAcutixPoints.length - 1 ? 'lg:pr-0' : ''}`}
                 >
                   <div className="flex items-center gap-2.5 mb-3">
@@ -249,7 +249,7 @@ export default function CareersSection() {
                   <p className="mt-2 text-xs text-slate-600 leading-relaxed">
                     {point.description}
                   </p>
-                </div>
+                </div></ScrollReveal>
               );
             })}
           </div>
@@ -317,15 +317,18 @@ export default function CareersSection() {
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-3 right-3 bg-[#0A1230]/80 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-white/20 text-[10px] font-bold uppercase tracking-wider text-[#FF7A1A]">
+                    <div className="absolute top-3 right-3 z-20 bg-[#0A1230]/80 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-white/20 text-[10px] font-bold uppercase tracking-wider text-[#FF7A1A]">
                       {opp.badge}
                     </div>
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-base font-bold text-white group-hover:text-[#FF7A1A] transition-colors duration-500 mb-1">{opp.title}</h3>
-                    <div className="overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:group-hover:max-h-32 md:group-hover:opacity-100">
-                      <p className="mt-2 text-xs text-slate-400 leading-relaxed min-h-[48px]">{opp.description}</p>
+                    <div className="absolute inset-0 z-10 flex items-end bg-[#0A1230]/80 p-5 text-white opacity-0 backdrop-blur-xs transition-all duration-500 group-hover:opacity-100">
+                      <p className="text-xs leading-relaxed text-slate-200 translate-y-2 transition-transform duration-500 group-hover:translate-y-0">
+                        {opp.description}
+                      </p>
                     </div>
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-base font-bold text-white group-hover:text-[#FF7A1A] transition-colors duration-500">{opp.title}</h3>
+                    <p className="mt-2 text-xs text-slate-400 leading-relaxed md:hidden">{opp.description}</p>
                   </div>
                 </div>
               </ScrollReveal>
@@ -335,9 +338,9 @@ export default function CareersSection() {
           <div className="mt-8">
             <Link
               href="/contact?service=Careers%20or%20internship"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
             >
-              <span>ENQUIRE ABOUT OPPORTUNITIES</span>
+              <SwipeLabel text="ENQUIRE ABOUT OPPORTUNITIES" />
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -381,8 +384,7 @@ export default function CareersSection() {
             {candidateQualities.map((quality, idx) => {
               const QualityIcon = quality.icon;
               return (
-                <div
-                  key={idx}
+                <ScrollReveal key={idx} direction="up" delay={idx * 0.08}><div
                   className={`flex flex-col items-start lg:px-5 text-left ${idx === 0 ? 'lg:pl-0' : ''} ${idx === candidateQualities.length - 1 ? 'lg:pr-0' : ''}`}
                 >
                   <div className="flex items-center gap-2.5 mb-3">
@@ -394,18 +396,18 @@ export default function CareersSection() {
                   <p className="mt-2 text-xs text-slate-600 leading-relaxed">
                     {quality.desc}
                   </p>
-                </div>
+                </div></ScrollReveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* 5. How to Apply (Dark Blue Background #0A1230) - Sticky Left Tab */}
-      <section className="bg-[#0A1230] py-20 px-6 text-white border-y border-[#152352]">
+      {/* 5. How to Apply (Dark Blue Background #0A1230) - Change C */}
+      <section className="bg-[#0A1230] px-6 text-white border-y border-[#152352]">
         <div className="container mx-auto max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-5 lg:sticky lg:top-28 text-left">
+            <div className="lg:col-span-5 lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col lg:justify-center pt-12 lg:pt-0 text-left">
               <ScrollReveal direction="right">
                 <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-3">
                   OUR APPLICATION PROCESS
@@ -428,7 +430,7 @@ export default function CareersSection() {
               </ScrollReveal>
             </div>
 
-            <div className="lg:col-span-7 space-y-4">
+            <div className="lg:col-span-7 py-10 lg:py-24 space-y-6">
               {applicationSteps.map((step, idx) => {
                 const StepIcon = step.icon;
                 return (
@@ -469,9 +471,9 @@ export default function CareersSection() {
           </div>
           <Link
             href="/contact?service=Careers%20or%20internship"
-            className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
+            className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
           >
-            VIEW OPEN POSITIONS &rarr;
+            <SwipeLabel text="VIEW OPEN POSITIONS →" />
           </Link>
         </div>
         </ScrollReveal>

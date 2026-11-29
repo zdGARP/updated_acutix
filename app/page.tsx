@@ -23,6 +23,7 @@ import AcutixFAQSchema from '@/components/AcutixFAQSchema';
 import AnimatedCounter from '@/components/AnimatedCounter';
 import FAQAccordion from '@/components/FAQAccordion';
 import ScrollReveal from '@/components/ScrollReveal';
+import SwipeLabel from '@/components/SwipeLabel';
 
 export const metadata: Metadata = {
   title: 'Digital Solutions & Industry-Academia Engineering | Acutix Soft',
@@ -131,16 +132,16 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/contact#enquiry-form"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500 hover:scale-[1.02]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500 hover:scale-[1.02]"
             >
-              <span>GET STARTED</span>
+              <SwipeLabel text="GET STARTED" />
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/collaborations"
-              className="inline-flex items-center rounded-lg border border-[#0A1230] bg-[#0A1230] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all duration-500 hover:bg-white hover:text-black"
+              className="inline-flex items-center rounded-lg border border-[#0A1230] bg-[#0A1230] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all duration-500 hover:bg-[#152352]"
             >
-              EXPLORE OUR ECOSYSTEM
+              <SwipeLabel text="EXPLORE OUR ECOSYSTEM" />
             </Link>
           </div>
         </div>
@@ -167,35 +168,37 @@ export default function Home() {
             {products.map((p, i) => (
               <ScrollReveal key={p.id} direction={i % 2 === 0 ? 'right' : 'left'} delay={i * 0.08}>
                 <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between group">
-                  <div>
-                    <div className="relative aspect-[16/10] w-full bg-[#0A1230] overflow-hidden">
-                      <Image
-                        src={p.image}
-                        alt={p.name}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className={`absolute top-2.5 left-2.5 w-7 h-7 rounded-lg ${p.letterBg} text-white font-bold flex items-center justify-center text-xs shadow-sm border border-white/20`}>
-                        {p.letter}
-                      </div>
-                    </div>
+                  <div className="relative aspect-[4/3] w-full bg-[#0A1230] overflow-hidden">
+                    <Image
+                      src={p.image}
+                      alt={p.name}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
 
-                    <div className="p-4">
-                      <h3 className="text-base font-bold text-slate-900 group-hover:text-[#FF7A1A] transition-colors duration-500">
-                        {p.name}
-                      </h3>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">
-                        {p.category}
+                    {/* Hover Overlay over blurred product image */}
+                    <div className="absolute inset-0 z-10 flex flex-col justify-between bg-[#0A1230]/80 p-3.5 text-white opacity-0 backdrop-blur-xs transition-all duration-500 group-hover:opacity-100">
+                      <p className="text-[11px] leading-snug text-slate-100 translate-y-2 transition-transform duration-500 group-hover:translate-y-0">
+                        {p.audience}
                       </p>
-                      <div className="overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:group-hover:max-h-32 md:group-hover:opacity-100">
-                        <p className="mt-2 text-xs text-slate-600 leading-relaxed min-h-[48px]">
-                          {p.audience}
-                        </p>
-                      </div>
+                      <Link
+                        href={`/products/${p.id}`}
+                        className="anim-link inline-flex items-center gap-1 text-[11px] font-bold text-[#FF7A1A] self-start shrink-0"
+                      >
+                        <span>Explore Product</span>
+                        <ChevronRight className="arrow-icon h-3 w-3" />
+                      </Link>
                     </div>
                   </div>
-                  <div className="px-4 pb-4 pt-0 overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:pb-0 md:group-hover:max-h-16 md:group-hover:opacity-100 md:group-hover:pb-4">
-                    <div className="pt-3 border-t border-slate-100">
+
+                  <div className="p-4">
+                    <h3 className="text-base font-bold text-slate-900 group-hover:text-[#FF7A1A] transition-colors duration-500">
+                      {p.name}
+                    </h3>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">
+                      {p.category}
+                    </p>
+                    <div className="mt-3 pt-2.5 border-t border-slate-100 md:hidden">
                       <Link
                         href={`/products/${p.id}`}
                         className="anim-link inline-flex items-center gap-1 text-xs font-bold text-[#FF7A1A]"
@@ -214,9 +217,9 @@ export default function Home() {
             <div className="mt-8">
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500"
               >
-                VIEW ALL PRODUCTS
+                <SwipeLabel text="VIEW ALL PRODUCTS" />
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -225,11 +228,11 @@ export default function Home() {
       </section>
 
       {/* 3. Engineering Services / Competitive Advantage & Architecture (#0A1230) */}
-      <section className="bg-[#0A1230] py-20 px-6 text-white border-y border-[#152352]">
+      <section className="bg-[#0A1230] px-6 text-white border-y border-[#152352]">
         <div className="container mx-auto max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            {/* Sticky Left Tab: Heading + Description + Explore Services */}
-            <div className="lg:col-span-5 lg:sticky lg:top-28 text-left">
+            {/* Sticky Left Tab (Change C): Full-height sticky centered alongside scrolling right items */}
+            <div className="lg:col-span-5 lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col lg:justify-center pt-16 lg:pt-0 text-left">
               <ScrollReveal direction="right">
                 <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-3">
                   COMPETITIVE ADVANTAGE &amp; ARCHITECTURE
@@ -253,7 +256,7 @@ export default function Home() {
             </div>
 
             {/* Right Column: Sliding-up Engineering Capability Items */}
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-7 py-12 lg:py-28 space-y-8">
               {[
                 {
                   icon: Code2,
@@ -325,9 +328,9 @@ export default function Home() {
                 <div className="mt-6">
                   <Link
                     href="/collaborations"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500 hover:scale-[1.02]"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#FF7A1A] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500 hover:scale-[1.02]"
                   >
-                    <span>EXPLORE ALLIANCES</span>
+                    <SwipeLabel text="EXPLORE ALLIANCES" />
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -371,11 +374,11 @@ export default function Home() {
       </section>
 
       {/* 5. Learn. Build. Get Hired. / Student Programs (#0A1230) */}
-      <section className="bg-[#0A1230] py-20 px-6 text-white border-y border-[#152352]">
+      <section className="bg-[#0A1230] px-6 text-white border-y border-[#152352]">
         <div className="container mx-auto max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            {/* Sticky Left Tab: Heading + Description + Stat + Link */}
-            <div className="lg:col-span-5 lg:sticky lg:top-28 text-left">
+            {/* Sticky Left Tab (Change C): Full-height sticky centered alongside scrolling right items */}
+            <div className="lg:col-span-5 lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col lg:justify-center pt-16 lg:pt-0 text-left">
               <ScrollReveal direction="right">
                 <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-3">
                   STUDENT &amp; DEVELOPER INCUBATION
@@ -407,7 +410,7 @@ export default function Home() {
             </div>
 
             {/* Right Column: Sliding-up 4 Student Program Pillars */}
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="lg:col-span-7 py-12 lg:py-28 grid grid-cols-1 gap-8">
               {[
                 {
                   icon: GraduationCap,

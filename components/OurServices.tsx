@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -35,6 +35,7 @@ import AnimatedCounter from '@/components/AnimatedCounter';
 import FAQ from '@/components/services/FAQ';
 import HeroVisual from '@/components/HeroVisual';
 import ScrollReveal from '@/components/ScrollReveal';
+import SwipeLabel from '@/components/SwipeLabel';
 
 interface ServiceItem {
   id: string;
@@ -325,14 +326,14 @@ export default function OurServices() {
                   href="/contact#enquiry-form"
                   className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
                 >
-                  <span>START A PROJECT</span>
+                  <SwipeLabel text="START A PROJECT" />
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
                   href="#services-grid"
-                  className="inline-flex items-center rounded-lg border border-[#18295E] bg-[#101D48]/50 hover:bg-[#101D48] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors"
+                  className="inline-flex items-center rounded-lg border border-[#18295E] bg-[#101D48]/50 hover:bg-[#152352] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors"
                 >
-                  EXPLORE OUR SERVICES
+                  <SwipeLabel text="EXPLORE OUR SERVICES" />
                 </a>
               </div>
             </div>
@@ -343,7 +344,7 @@ export default function OurServices() {
 
       {/* 2. "Not Sure What Service You Need?" Filter Banner (Light Background) */}
       <section className="py-12 px-6 bg-slate-50 border-b border-slate-200/80">
-        <div className="container mx-auto max-w-6xl">
+        <ScrollReveal direction="up"><div className="container mx-auto max-w-6xl">
           <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-1">
             WHAT WE OFFER
           </p>
@@ -370,13 +371,13 @@ export default function OurServices() {
               </button>
             ))}
           </div>
-        </div>
+        </div></ScrollReveal>
       </section>
 
       {/* 3. Dark Blue Key Stats Banner (#0A1230) */}
       <section className="bg-[#0A1230] py-10 px-6 text-white border-y border-[#152352]">
         <div className="container mx-auto max-w-6xl">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-left">
+          <ScrollReveal direction="up"><div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-left">
             <div>
               <p className="text-3xl sm:text-4xl font-extrabold text-white"><AnimatedCounter value={4} /></p>
               <p className="mt-1 text-xs text-slate-300 font-medium">Full-stack SaaS Deliveries</p>
@@ -393,7 +394,7 @@ export default function OurServices() {
               <p className="text-3xl sm:text-4xl font-extrabold text-white"><AnimatedCounter value={100} suffix="%" /></p>
               <p className="mt-1 text-xs text-slate-300 font-medium">Production Deployed Applications</p>
             </div>
-          </div>
+          </div></ScrollReveal>
         </div>
       </section>
 
@@ -417,45 +418,46 @@ export default function OurServices() {
                     id={`service-${service.id}`}
                     className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all duration-500 group"
                   >
-                    <div>
-                      {/* Service Card Image Banner */}
-                      <div className="relative aspect-[16/10] w-full bg-[#0A1230] overflow-hidden">
-                        <Image
-                          src={service.image}
-                          alt={service.title}
-                          fill
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        />
-                        <div className={`absolute top-3 left-3 w-8 h-8 rounded-lg ${service.letterBg} text-white font-bold flex items-center justify-center text-xs shadow-sm border border-white/20`}>
-                          {service.letter}
-                        </div>
-                        <span className="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border bg-emerald-500/90 text-white backdrop-blur-xs border-emerald-400">
-                          AVAILABLE
-                        </span>
-                      </div>
+                    <div className="relative aspect-[16/10] w-full bg-[#0A1230] overflow-hidden">
+                      <Image
+                        src={service.image}
+                        alt={service.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      />
+                      <span className="absolute top-3 right-3 z-20 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border bg-emerald-500/90 text-white backdrop-blur-xs border-emerald-400">
+                        AVAILABLE
+                      </span>
 
-                      <div className="p-6">
-                        {/* Title */}
-                        <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#FF7A1A] transition-colors duration-500">
-                          {service.title}
-                        </h3>
-                        <div className="overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:group-hover:max-h-36 md:group-hover:opacity-100">
-                          <p className="mt-2 min-h-[48px] text-xs leading-relaxed text-slate-600">
-                            {service.description.split('. ')[0].replace(/[.!?]+$/, '')}.
-                          </p>
-                        </div>
+                      {/* Hover Overlay over blurred service image */}
+                      <div className="absolute inset-0 z-10 flex flex-col justify-between bg-[#0A1230]/80 p-5 text-white opacity-0 backdrop-blur-xs transition-all duration-500 group-hover:opacity-100">
+                        <p className="mt-8 text-xs leading-relaxed text-slate-100 translate-y-2 transition-transform duration-500 group-hover:translate-y-0 line-clamp-3">
+                          {service.description.split('. ')[0].replace(/[.!?]+$/, '')}.
+                        </p>
+                        <button
+                          onClick={() => setSelectedService(service)}
+                          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#FF7A1A] py-2 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500 self-start"
+                        >
+                          <SwipeLabel text="LEARN MORE" />
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
                       </div>
                     </div>
 
-                    {/* Button - revealed on hover */}
-                    <div className="px-6 pb-6 pt-0 overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:pb-0 md:group-hover:max-h-24 md:group-hover:opacity-100 md:group-hover:pb-6">
-                      <div className="pt-4 border-t border-slate-100">
+                    <div className="p-5">
+                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#FF7A1A] transition-colors duration-500">
+                        {service.title}
+                      </h3>
+                      <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                        {service.category}
+                      </p>
+                      <div className="mt-4 pt-3 border-t border-slate-100 md:hidden">
                         <button
                           onClick={() => setSelectedService(service)}
-                          className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#FF7A1A] hover:bg-black hover:text-white py-2.5 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500 hover:shadow"
+                          className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#FF7A1A] py-2.5 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-500"
                         >
-                          <span>LEARN MORE</span>
+                          <SwipeLabel text="LEARN MORE" />
                           <ArrowRight className="h-3.5 w-3.5" />
                         </button>
                       </div>
@@ -472,7 +474,7 @@ export default function OurServices() {
       <section className="bg-[#0A1230] py-20 px-6 text-white border-y border-[#152352]">
         <div className="container mx-auto max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-5 lg:sticky lg:top-28 text-left">
+            <div className="lg:col-span-5 lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col lg:justify-center pt-12 lg:pt-0 text-left">
               <ScrollReveal direction="right">
                 <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-3">
                   OUR DELIVERY WORKFLOW
@@ -488,14 +490,14 @@ export default function OurServices() {
                     href="/contact#enquiry-form"
                     className="anim-link group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF7A1A] hover:text-[#FFAA55] transition-colors duration-500"
                   >
-                    <span>START A PROJECT</span>
+                    <SwipeLabel text="START A PROJECT" />
                     <ArrowRight className="arrow-icon h-4 w-4" />
                   </Link>
                 </div>
               </ScrollReveal>
             </div>
 
-            <div className="lg:col-span-7 space-y-4">
+            <div className="lg:col-span-7 py-10 lg:py-24 space-y-6">
               {workflowSteps.map((step, idx) => {
                 const StepIcon = step.icon;
                 return (
@@ -525,42 +527,51 @@ export default function OurServices() {
       {/* 6. Why Acutix for Services (Light Background) */}
       <section className="py-16 px-6 bg-slate-50 border-b border-slate-200">
         <div className="container mx-auto max-w-6xl text-left">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-1">
-            WHY ACUTIX FOR SERVICES
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight max-w-2xl">
-            We don&apos;t just write code; we build digital assets that drive revenue.
-          </h2>
+          <ScrollReveal direction="up">
+            <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF7A1A] mb-1">
+              WHY ACUTIX FOR SERVICES
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight max-w-2xl">
+              We don&apos;t just write code; we build digital assets that drive revenue.
+            </h2>
+          </ScrollReveal>
 
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <Zap className="h-5 w-5 text-[#FF7A1A] mb-2" />
-              <h3 className="text-sm font-bold text-slate-900 mb-1">Scalable Architecture</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Clean microservices, optimized SQL/NoSQL schemas, and modular codebases designed to handle growing traffic.
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <Code2 className="h-5 w-5 text-[#FF7A1A] mb-2" />
-              <h3 className="text-sm font-bold text-slate-900 mb-1">Agile Development</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Bi-weekly sprint iterations, transparent task boards, and test-driven development methodologies.
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <ShieldCheck className="h-5 w-5 text-[#FF7A1A] mb-2" />
-              <h3 className="text-sm font-bold text-slate-900 mb-1">Complete Security</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                End-to-end data encryption, role-based authorization guards, and strict compliance with global privacy regulations.
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <Headphones className="h-5 w-5 text-[#FF7A1A] mb-2" />
-              <h3 className="text-sm font-bold text-slate-900 mb-1">Dedicated Support</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Post-launch SLA coverage, direct communication lines with senior engineering leads, and fast turnaround fixes.
-              </p>
-            </div>
+            {[
+              {
+                icon: Zap,
+                title: 'Scalable Architecture',
+                desc: 'Clean microservices, optimized SQL/NoSQL schemas, and modular codebases designed to handle growing traffic.',
+              },
+              {
+                icon: Code2,
+                title: 'Agile Development',
+                desc: 'Bi-weekly sprint iterations, transparent task boards, and test-driven development methodologies.',
+              },
+              {
+                icon: ShieldCheck,
+                title: 'Complete Security',
+                desc: 'End-to-end data encryption, role-based authorization guards, and strict compliance with global privacy regulations.',
+              },
+              {
+                icon: Headphones,
+                title: 'Dedicated Support',
+                desc: 'Post-launch SLA coverage, direct communication lines with senior engineering leads, and fast turnaround fixes.',
+              },
+            ].map((item, idx) => {
+              const ItemIcon = item.icon;
+              return (
+                <ScrollReveal key={item.title} direction={idx % 2 === 0 ? 'right' : 'left'} delay={idx * 0.08}>
+                  <div className="group h-full rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lg hover:border-[#FF7A1A]/50">
+                    <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#FF7A1A]/10 text-[#FF7A1A] transition-transform duration-500 group-hover:scale-110">
+                      <ItemIcon className="h-5 w-5" />
+                    </div>
+                    <h3 className="text-sm font-bold text-slate-900 mb-1.5 transition-colors duration-500 group-hover:text-[#FF7A1A]">{item.title}</h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                  </div>
+                </ScrollReveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -569,7 +580,7 @@ export default function OurServices() {
 
       {/* 7. Ready to Build Banner (Light Background) */}
       <section className="py-14 px-6 bg-white border-b border-slate-200">
-        <div className="container mx-auto max-w-6xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <ScrollReveal direction="up"><div className="container mx-auto max-w-6xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
               Ready to Build Your Next Digital Product?
@@ -587,9 +598,9 @@ export default function OurServices() {
             href="/contact#enquiry-form"
             className="whitespace-nowrap rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:scale-[1.02]"
           >
-            DISCUSS YOUR PROJECT &rarr;
+            <SwipeLabel text="DISCUSS YOUR PROJECT →" />
           </Link>
-        </div>
+        </div></ScrollReveal>
       </section>
 
       {/* Service Detail Modal */}
@@ -599,44 +610,25 @@ export default function OurServices() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
             onClick={() => setSelectedService(null)}
             role="presentation"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A1230]/80 p-4 backdrop-blur-md"
           >
             <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
+              initial={{ y: 24, scale: 0.96, opacity: 0 }}
+              animate={{ y: 0, scale: 1, opacity: 1 }}
+              exit={{ y: 16, scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"
               aria-labelledby="service-modal-title"
-              className="relative max-w-2xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-200"
+              className="relative grid max-h-[82vh] w-full max-w-5xl grid-cols-1 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl md:grid-cols-12"
             >
-              <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 bg-slate-50">
-                <div className="flex items-center gap-3">
-                  <div className={`w-8 h-8 rounded-lg ${selectedService.letterBg} text-white font-bold flex items-center justify-center text-xs`}>
-                    {selectedService.letter}
-                  </div>
-                  <div>
-                    <h3 id="service-modal-title" className="font-bold text-slate-900 text-base">{selectedService.title}</h3>
-                    <p className="text-[11px] text-slate-500">{selectedService.category}</p>
-                  </div>
-                </div>
-                <button
-                  ref={closeButtonRef}
-                  type="button"
-                  aria-label="Close service details"
-                  onClick={() => setSelectedService(null)}
-                  className="rounded-full p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-
-              <div className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
-                {/* Service Visual Preview */}
-                <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#0A1230] border border-slate-200 shadow-sm">
+              {/* Left Side: Visual Image & Timeline/Workflow */}
+              <div className="relative flex flex-col justify-between bg-[#0A1230] p-6 text-white md:col-span-5">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#101D48]">
                   <Image
                     src={selectedService.image}
                     alt={selectedService.title}
@@ -644,43 +636,76 @@ export default function OurServices() {
                     className="object-cover"
                   />
                 </div>
-
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {selectedService.description}
-                </p>
-
-                <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 mb-2">Key Capabilities</h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {selectedService.features.map((f, i) => (
-                      <div key={i} className="flex items-center gap-2 text-xs text-slate-700">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 flex-shrink-0" />
-                        <span>{f}</span>
-                      </div>
-                    ))}
-                  </div>
+                <div className="mt-5 text-left">
+                  <span className="inline-block rounded-full bg-[#FF7A1A] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                    {selectedService.category}
+                  </span>
+                  <h3 id="service-modal-title" className="mt-2.5 text-2xl font-extrabold tracking-tight text-white">
+                    {selectedService.title}
+                  </h3>
                 </div>
-
-                <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs space-y-1.5">
-                  <p><span className="font-bold text-slate-800">Estimated Timeline:</span> {selectedService.timeline}</p>
-                  <p><span className="font-bold text-slate-800">Delivery Workflow:</span> {selectedService.workflow}</p>
+                <div className="mt-5 space-y-2.5 rounded-xl border border-[#18295E] bg-[#101D48]/80 p-4 text-left text-xs">
+                  <div>
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Estimated Timeline</span>
+                    <span className="mt-0.5 block font-bold text-white">{selectedService.timeline}</span>
+                  </div>
+                  <div>
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Delivery Workflow</span>
+                    <span className="mt-0.5 block font-medium text-slate-300">{selectedService.workflow}</span>
+                  </div>
                 </div>
               </div>
 
-              <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs text-slate-500 font-medium">Ready to discuss scope?</span>
-                <Link
-                  href={`/contact?service=${encodeURIComponent(selectedService.title)}`}
-                  className="rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white"
-                >
-                  REQUEST CONSULTATION
-                </Link>
+              {/* Right Side: Description, Capabilities & CTA */}
+              <div className="flex flex-col justify-between overflow-y-auto md:col-span-7">
+                <div className="relative p-6 sm:p-8 space-y-5 text-left">
+                  <button
+                    ref={closeButtonRef}
+                    type="button"
+                    aria-label="Close service details"
+                    onClick={() => setSelectedService(null)}
+                    className="absolute top-5 right-5 rounded-full bg-slate-100 p-2 text-slate-500 transition-all duration-300 hover:bg-slate-200 hover:text-slate-900"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+
+                  <p className="pr-10 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    {selectedService.description}
+                  </p>
+
+                  <div className="rounded-xl border border-[#FF7A1A]/20 bg-orange-50/50 p-4">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF7A1A] mb-1">Key Outcome</p>
+                    <p className="text-xs sm:text-sm font-medium text-slate-800">{selectedService.highlight}</p>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Key Capabilities</h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {selectedService.features.map((f, i) => (
+                        <div key={i} className="flex items-center gap-2.5 rounded-lg border border-slate-200/80 bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-700">
+                          <span className="h-2 w-2 rounded-full bg-[#FF7A1A] shrink-0" />
+                          <span>{f}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="px-6 sm:px-8 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <span className="text-xs text-slate-500 font-medium">Ready to discuss your project scope?</span>
+                  <Link
+                    href={`/contact?service=${encodeURIComponent(selectedService.title)}`}
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#FF7A1A] hover:bg-[#EA6608] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-all duration-500"
+                  >
+                    <SwipeLabel text="REQUEST CONSULTATION" />
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
               </div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
-
     </div>
   );
 }

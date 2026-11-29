@@ -100,6 +100,40 @@ main article[class*='rounded-2xl'] {
   transform: translateX(6px);
 }
 
+/* ── Button text swipe-up + bold on hover ── */
+.btn-swipe-label {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.btn-swipe-primary {
+  display: block;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
+}
+.btn-swipe-bold {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  text-align: center;
+  font-weight: 900;
+  white-space: nowrap;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+a:hover .btn-swipe-primary,
+button:hover .btn-swipe-primary {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+a:hover .btn-swipe-bold,
+button:hover .btn-swipe-bold {
+  transform: translateY(-100%);
+}
+
 /* Base header and footer dark background #0A1230 */
 header {
   background-color: #0A1230 !important;
