@@ -8,6 +8,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CustomCursor from '@/components/CustomCursor';
 
+import { SITE_URL } from '@/lib/seo';
+
 const geistSans = Geist({
   variable: '--font-geist-sans',
   subsets: ['latin'],
@@ -19,6 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Acutix Soft | Software Development & Industry-Academia Learning',
   description: 'Acutix Soft builds websites, applications and custom software for businesses and connects students with practical, industry-oriented learning.',
   verification: {

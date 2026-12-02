@@ -28,6 +28,9 @@ import SwipeLabel from '@/components/SwipeLabel';
 export const metadata: Metadata = {
   title: 'Digital Solutions & Industry-Academia Engineering | Acutix Soft',
   description: 'Acutix Soft builds production-grade software for growing businesses while training and deploying high-caliber developer talent through real-world SaaS engineering programs.',
+  alternates: {
+    canonical: '/',
+  },
 };
 
 const products = [

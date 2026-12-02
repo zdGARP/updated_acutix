@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
 import { ProductDetail } from '@/components/ProductSection';
+import { PRODUCT_SLUGS } from '@/lib/seo';
 
 const defaultMetadata: Metadata = {
   title: 'Acutix Product Details | Acutix',
   description: 'Explore Acutix product capabilities, workflows, and technology.',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 const productMetadata: Record<string, Metadata> = {
@@ -37,13 +42,27 @@ const productMetadata: Record<string, Metadata> = {
   },
 };
 
+export function generateStaticParams() {
+  return PRODUCT_SLUGS.map((id) => ({ id }));
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  return productMetadata[id] ?? defaultMetadata;
+  const meta = productMetadata[id];
+  if (!meta) {
+    return defaultMetadata;
+  }
+
+  return {
+    ...meta,
+    alternates: {
+      canonical: `/products/${id}`,
+    },
+  };
 }
 
 export default async function ProductPage({
